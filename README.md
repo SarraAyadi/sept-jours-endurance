@@ -1,7 +1,7 @@
 # 7 Days of Endurance: When Climate Drives the Cruise
 
 Operations Research (OR) project, ESSAI (École Supérieure de la Statistique et de l'Analyse de l'Information, Higher School of Statistics and Information Analysis), University of Carthage.
-Lecturer: Dr Ines Abdeljaoued-Tej. Individual project. Submission and defence: 7 December 2026.
+Individual project. Submission and defence: 7 December 2026.
 
 **Online dashboard: https://sept-jours-endurance.streamlit.app** (5 chapters and a Sources page).
 The online version reads the result files of this repository; the live Neo4j graph runs only on the local machine (Docker), so the two Neo4j graphs are shown from their Neo4j Browser exports (D-E8-01).

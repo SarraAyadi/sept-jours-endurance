@@ -26,7 +26,7 @@
 
 | # | Document | Ce qu'on en a repris | Où |
 |---|---|---|---|
-| C1 | Slides de RO, Dr I. Abdeljaoued-Tej (`Cours_SlidesRO_Abdeljaoued-Tej.md`) | Plan du cours, forme standard, graphes | Toutes les étapes ; annexe « couverture du cours » |
+| C1 | Slides du cours de RO, ESSAI (document de cours) | Plan du cours, forme standard, graphes | Toutes les étapes ; annexe « couverture du cours » |
 | C2 | TD de Programmation Linéaire n° 1 (`TD_Programmation_lineaire_1.md`) | TD Q10 (z* = 90, y* = (1 ; 2)) pour contrôler PuLP et le signe des duals de HiGHS | Installation (E0), 5.0 bis |
 | C3 | C. Gonzales, cours de PL et cours Big M, Phase I et Phase II, Farkas | Phase I écrite à la main, certificat de Farkas, Big M | E5b (`infeasibility.py`), E5a (PLNE) |
 | C4 | Notebook du simplexe (`linprog`, PuLP) ; solveurs GLPK et lp_solve | Choix et pièges des solveurs | E0, section 5 |
