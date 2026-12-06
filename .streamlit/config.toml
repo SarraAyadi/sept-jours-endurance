@@ -1,0 +1,18 @@
+# Réglages de Streamlit pour la démonstration (E6, D-E6-03) : aucune connexion extérieure.
+[browser]
+gatherUsageStats = false
+
+[server]
+runOnSave = false
+fileWatcherType = "none"
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#16324f"
+backgroundColor = "#f6f4ec"
+secondaryBackgroundColor = "#ece8db"
+textColor = "#1c2733"
+font = "serif"

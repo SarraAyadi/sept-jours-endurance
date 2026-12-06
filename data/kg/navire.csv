@@ -1,0 +1,22 @@
+propriete,valeur,type,cle_config,statut,source
+id,IMO9760512,texte,,reel,"RO_projet_notes 6.4 ; Wikipédia, MSC Meraviglia"
+imo,9760512,entier,,reel,RO_projet_notes 6.4
+name,MSC Meraviglia,texte,,reel,RO_projet_notes 6.4
+type,cruise,texte,,reel,RO_projet_notes 6.4
+gt,171598,reel,,reel,"RO_projet_notes 6.4 (jauge brute, sert à EU ETS, FuelEU, CII : seuil 5 000)"
+loa_m,315.83,reel,,reel,RO_projet_notes 6.4 ; src/data/reference.py (NAVIRE)
+beam_m,43.0,reel,,reel,RO_projet_notes 6.4 ; src/data/reference.py (NAVIRE)
+draft_m,8.75,reel,,reel,RO_projet_notes 6.4 ; src/data/reference.py (NAVIRE)
+air_draft_m,65.0,reel,,reel,RO_projet_notes 6.4 ; src/data/reference.py (NAVIRE)
+pax_double,4488,entier,,reel,"RO_projet_notes 6.4 (Wikipédia, occupation double)"
+pax_max,,entier,navire.pax_max,,config.yaml
+crew,1536,entier,,reel,RO_projet_notes 6.4
+v_service_kn,21.8,reel,,reel,RO_projet_notes 6.4
+v_max_kn,,reel,navire.v_max_kn,,config.yaml
+v_min_kn,,reel,navire.v_min_kn,,config.yaml
+power_mw,38.4,reel,,reel,"RO_projet_notes 6.4 (propulsion, 2 x 19,2 MW)"
+scrubber,true,booleen,,reel,"RO_projet_notes 6.4 (à recouper) ; type de boucle à confirmer (data/A_RECUPERER.md, point 5)"
+shore_power,true,booleen,,reel,RO_projet_notes 6.4 (à recouper)
+fuel_hotel_tph,,reel,carburant.f_hotel_tph,,config.yaml
+hs_comfort_m,,reel,navire_meteo.hs_confort_m,,config.yaml
+hs_max_m,,reel,navire_meteo.hs_max_m,,config.yaml

@@ -1,0 +1,2 @@
+zone,rectangle,lat_min,lat_max,lon_min,lon_max,statut,source
+MED,MED_BASSIN,30.0,46.0,-6.0,36.5,reel,"Rectangle englobant la mer Méditerranée : la zone ECA SOx couvre toute la Méditerranée (MEPC.361(79)), et nos 14 ports et 6 tronçons y sont tous"

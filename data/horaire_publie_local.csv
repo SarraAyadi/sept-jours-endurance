@@ -1,0 +1,8 @@
+seq,port_id,jour,arrivee_locale,depart_locale,fuseau
+0,TNLGN,0,,18:00,Africa/Tunis
+1,ITPMO,1,09:00,18:00,Europe/Rome
+2,ITNAP,2,06:30,16:30,Europe/Rome
+3,ITLIV,3,09:00,19:00,Europe/Rome
+4,FRMRS,4,10:00,19:00,Europe/Paris
+5,ESBCN,5,08:00,18:00,Europe/Madrid
+6,TNLGN,7,08:00,18:00,Africa/Tunis

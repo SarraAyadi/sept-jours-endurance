@@ -1,0 +1,42 @@
+# Neo4j 5 (édition Community) pour le graphe de connaissances du projet.
+# Lancement : docker compose up -d      Arrêt : docker compose down
+# Le mot de passe est lu dans le fichier .env (copie de .env.example), jamais écrit ici.
+
+services:
+  neo4j:
+    image: neo4j:5-community          # dernière version 5.x de l'édition Community
+    container_name: neo4j-endurance
+    restart: unless-stopped
+    ports:
+      - "7474:7474"                   # Neo4j Browser (interface web) : http://localhost:7474
+      - "7687:7687"                   # protocole Bolt, utilisé par le pilote Python
+    environment:
+      # Identifiant/mot de passe, construit à partir du fichier .env.
+      # Le ":?" fait échouer le lancement avec un message clair si NEO4J_PASSWORD est absent.
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?Copier .env.example en .env et choisir un mot de passe}"
+      # Copie du mot de passe pour le contrôle de santé. Surtout PAS de préfixe NEO4J_ :
+      # l'image Neo4j transforme toute variable NEO4J_xxx en réglage, et un réglage inconnu
+      # (« PASSWORD ») bloque le démarrage (corrigé le 8 novembre 2026).
+      HEALTHCHECK_PASSWORD: "${NEO4J_PASSWORD}"
+      # Mémoire limitée pour un ordinateur portable (le graphe du projet est petit).
+      NEO4J_server_memory_heap_initial__size: "512m"
+      NEO4J_server_memory_heap_max__size: "1G"
+      NEO4J_server_memory_pagecache_size: "512m"
+    volumes:
+      # Dossier data/ du dépôt monté sur /import : LOAD CSV lit 'file:///ports.csv' dans data/.
+      # ":ro" (lecture seule) : Neo4j ne peut pas modifier les fichiers du dépôt.
+      - ./data:/import:ro
+      # Base de données persistante (survit à "docker compose down", pas à "down -v").
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      # Le conteneur est "healthy" quand Neo4j répond à une requête Cypher.
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$$HEALTHCHECK_PASSWORD\" 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

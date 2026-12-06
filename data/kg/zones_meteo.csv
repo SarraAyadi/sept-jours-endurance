@@ -1,0 +1,6 @@
+id,name,lat_min,lat_max,lon_min,lon_max,phenomene,statut,source
+WZ_LION,Golfe du Lion,42.0,43.5,3.0,6.0,"Mistral, Tramontane (H3)",H,"RO_projet_notes 6.6.4 (rectangle approximatif)"
+WZ_LIGURIAN,Mer Ligure et Pelagos,42.5,44.5,7.0,10.5,Sanctuaire Pelagos (H7),H,RO_projet_notes 6.6.4 (rectangle approximatif)
+WZ_TYRRHENIAN,Mer Tyrrhénienne,38.5,42.5,10.0,15.0,Tempêtes d'hiver,H,RO_projet_notes 6.6.4 (rectangle approximatif)
+WZ_SICILY,Canal de Sicile,35.5,38.0,10.5,15.0,"Tempête Harry, 16 au 23 janvier 2026 (H2)",H,RO_projet_notes 6.6.4 (rectangle approximatif)
+WZ_BALEARIC,Mer des Baléares,38.5,41.5,1.0,5.0,Coups de vent d'est,H,RO_projet_notes 6.6.4 (rectangle approximatif)

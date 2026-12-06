@@ -1,0 +1,520 @@
+# « 7 jours d'endurance » : fichier unique des paramètres des modèles (étape E4a).
+#
+# Règle du projet : données réelles d'abord. Chaque paramètre porte
+#   valeur        : la valeur utilisée par le code ;
+#   statut        : "H" (hypothèse ou valeur provisoire, à remplacer ou à justifier dans le rapport)
+#                   ou "reel" (donnée sourcée) ;
+#   justification : pourquoi cette valeur ;
+#   source        : d'où elle vient (section de RO_projet_notes.md, data/SOURCES.md, texte officiel).
+#
+# En E4, on remplace ici les valeurs "H" par les données de Neo4j (requête Q4) et par la
+# calibration EU MRV (Monitoring, Reporting and Verification) de E3, SANS toucher aux modèles.
+# Lecture : src/config.py (fonction charger_config). Toutes les heures sont en UTC.
+
+navire:
+  pax_max:
+    valeur: 5714
+    statut: reel
+    justification: "Capacité maximale en passagers annoncée par MSC (5 642 selon Wikipédia, cité en note)."
+    source: "RO_projet_notes 6.4 et 00.8 (13 novembre 2026) ; data/SOURCES.md"
+  v_max_kn:
+    valeur: 22.7
+    statut: reel
+    justification: "Vitesse maximale réelle du MSC Meraviglia (le 23,0 du prototype du 8 novembre est abandonné)."
+    source: "RO_projet_notes 6.4 ; Wikipédia, VesselFinder (IMO 9760512)"
+  v_min_kn:
+    valeur: 10.0
+    statut: H
+    justification: "Vitesse minimale de route : en dessous, la tenue de cap et le confort se dégradent ; borne basse de la PL."
+    source: "RO_projet_notes 6.4"
+
+carburant:
+  f_hotel_tph:
+    valeur: 2.648
+    statut: reel
+    justification: "Charge hôtelière (t/h), en mer comme à quai. CALIBRÉE le 19 novembre 2026 sur les déclarations EU MRV du MSC Meraviglia (2019 et 2022, les seules années où il figure ; 2023 et 2024 absentes) : droite consommation horaire en mer = F_hotel + k v^3 passant par les deux années (6,82 t/h à 16,82 noeuds ; 5,07 t/h à 14,03 noeuds). Limites : deux points seulement (droite exacte, sans marge d'erreur) ; carburant à quai compté en gazole marin (H) ; v^3 moyen > (v moyen)^3 (+4,5 % sur la boucle publiée). Valeur provisoire avant calibration : 2,0 (H), gardée par les tests de contrôle (src.config.CARBURANT_PROVISOIRE)."
+    source: "THETIS-MRV (EMSA), rapports publics 2019 (v228) et 2022 (v241), IMO 9760512 ; src/models/calibration_mrv.py ; D-E4-08, D-E4-09"
+  f_ref_tph:
+    valeur: 10.767
+    statut: reel
+    justification: "Consommation totale à la vitesse de référence (21 noeuds), d'où k = (f_ref - f_hotel) / v_ref^3 = 8,767e-4 t/h/noeud^3. CALIBRÉE le 19 novembre 2026 sur l'EU MRV (voir f_hotel_tph). Le navire consomme en mer environ 40 % de plus que le modèle provisoire (7,5 t/h à 21 noeuds, k = 5,94e-4, H). Contrôle de 6.4 : 38,4 MW de propulsion à environ 200 g/kWh = 7,7 t/h, plus la charge hôtelière."
+    source: "THETIS-MRV (EMSA), 2019 et 2022 ; src/models/calibration_mrv.py ; D-E4-09"
+  v_ref_kn:
+    valeur: 21.0
+    statut: H
+    justification: "Vitesse de référence du prototype ; k = (f_ref - f_hotel) / v_ref^3 = 5,94e-4 t/h/noeud^3."
+    source: "RO_projet_notes 6.5"
+  alpha_par_m:
+    valeur: 0.05
+    statut: H
+    justification: "Surconsommation de 5 % par mètre de hauteur significative des vagues (Hs) ; à tester à +/- 20 %."
+    source: "RO_projet_notes 6.5"
+  hs_defaut_m:
+    valeur: 0.5
+    statut: H
+    justification: "Hs par tronçon tant que le calendrier climatique (Q-A, E3) n'existe pas : même valeur que le coalesce de la requête Q4 (mer peu agitée, été)."
+    source: "RO_projet_notes 6.6.6 (Q4)"
+  co2_hsfo_t_par_t:
+    valeur: 3.114
+    statut: reel
+    justification: "Facteur d'émission du fioul lourd (HSFO, High Sulphur Fuel Oil), t CO2 par t de carburant."
+    source: "Facteurs Cf de l'OMI (lignes directrices MEPC) ; RO_projet_notes 6.5"
+  co2_mgo_t_par_t:
+    valeur: 3.206
+    statut: reel
+    justification: "Facteur d'émission du gazole marin (MGO, Marine Gas Oil)."
+    source: "Facteurs Cf de l'OMI ; RO_projet_notes 6.5"
+
+prix:
+  hsfo_usd_t:
+    valeur: 626.5
+    statut: reel
+    justification: "HSFO en mer avec épurateur (règle retenue en E1) ; moyenne T3 2026, Europe, Moyen-Orient, Afrique."
+    source: "Ship & Bunker, relevé le 13 novembre 2026 (RO_projet_notes 00.8)"
+  mgo_usd_t:
+    valeur: 1526.5
+    statut: reel
+    justification: "MGO à quai (pas d'alimentation électrique à quai supposée, voir escales.branchement_quai)."
+    source: "Ship & Bunker, relevé le 13 novembre 2026 (RO_projet_notes 00.8)"
+  quota_ets_eur_t_co2:
+    valeur: 86.69
+    statut: H
+    justification: "Prix du quota EU ETS (European Union Emissions Trading System) du 6 novembre 2026 ; à confirmer le jour du calcul."
+    source: "S&P Global Platts (RO_projet_notes 00.8)"
+  usd_par_eur:
+    valeur: 1.1179
+    statut: reel
+    justification: "Taux de référence de la Banque centrale européenne (BCE) du 3 novembre 2026, le plus proche du prix du quota EU ETS (6 novembre 2026) ; convertit le quota en USD. Remplace la valeur provisoire 1,15 (sans source) le 15 novembre 2026. À recontrôler sur la page de la BCE."
+    source: "BCE, taux de référence de l'euro, dollar américain : https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html (relevé noté dans Remarques_soutenance_RO.md, 15 novembre 2026)"
+  part_restitution_ets:
+    valeur: 1.0
+    statut: reel
+    justification: "100 % des émissions de 2026 sont à restituer (40 % pour 2024, 70 % pour 2025)."
+    source: "Directive ETS maritime ; RO_projet_notes 6.5"
+  couverture_ets_intra_ue:
+    valeur: 1.0
+    statut: reel
+    justification: "Voyage entre deux ports de l'Union européenne, et escale dans un port de l'UE : 100 % couverts."
+    source: "Directive ETS maritime ; RO_projet_notes 6.5"
+  couverture_ets_pays_tiers:
+    valeur: 0.5
+    statut: reel
+    justification: "Voyage entre un port de l'UE et un pays tiers (La Goulette) : 50 % couverts (tronçons T1 et T6)."
+    source: "Directive ETS maritime ; RO_projet_notes 6.5"
+
+escales:
+  delta_fenetre_h:
+    valeur: 1.0
+    statut: H
+    justification: "Demi-largeur de la fenêtre commerciale : une heure de décalage ne change pas le programme vendu (excursions décalables) ; à tester à 0,5 h et 2 h."
+    source: "RO_projet_notes 6.7 (M3)"
+  s0_operations_fixes_h:
+    valeur: 1.0
+    statut: H
+    justification: "Opérations fixes d'une escale : amarrage, pose des passerelles, autorisation de débarquer, puis fermeture et largage (30 min de chaque côté)."
+    source: "Aucune (ordre de grandeur, à confirmer)"
+  part_passagers_a_terre:
+    valeur: 1.0
+    statut: H
+    justification: "Cas dimensionnant de l'histoire H8 : les 5 714 passagers descendent puis remontent. À la baisse (0,8 par exemple) si une source donne la part réelle."
+    source: "RO_projet_notes 6.0 (H8)"
+  duree_min_autres_ports:
+    valeur: "comme_marseille"
+    statut: H
+    justification: "Faute de données sur les autres terminaux, la durée minimale calculée à Marseille (Q-E) est appliquée à Palerme, Naples, Livourne et Barcelone : mêmes passerelles du navire, mêmes passagers."
+    source: "RO_projet_notes 6.7 (M3 : ailleurs, (H))"
+  compter_quai:
+    valeur: true
+    statut: H
+    justification: "La consommation à quai (charge hôtelière au MGO) entre dans l'objectif : sans branchement électrique confirmé, une heure à quai n'est pas gratuite."
+    source: "RO_projet_notes 6.7 (M3, objectif) et 6.9"
+  branchement_quai:
+    valeur: ["FRMRS"]
+    statut: H
+    justification: "Ports (UN/LOCODE) où le navire se branche à quai (consommation à quai nulle). Revu le 15 novembre 2026, port par port, pour la saison 2026. Marseille : branchement des paquebots en service depuis le 11 avril 2026 au terminal de croisière (3 grands navires à la fois) ; le Meraviglia est équipé (6.4, à recouper) ; (H) : on suppose qu'il se branche à chaque escale. Barcelone : premier poste pour paquebots en construction au terminal MSC en 2026, pas en service confirmé pendant la saison. Naples : achèvement attendu fin 2026. Livourne : installation de 2015 prévue pour des navires de 1 000 à 2 000 passagers. Palerme : projet en démarrage. La Goulette : aucune installation trouvée."
+    source: "Marseille : Seatrade Cruise News, Cruise Industry News (avril 2026), MedCruise ; Barcelone : Port de Barcelone (PierNext), AJOT ; Naples : Cronache della Campania (juin 2024) ; Livourne : Cruise Industry News (novembre 2015) ; Palerme : plan national italien de branchement à quai. Relevé le 15 novembre 2026."
+
+lineaire:
+  n_tangentes:
+    valeur: 20
+    statut: reel
+    justification: "Nombre de tangentes par tronçon pour linéariser F(t) (convexe) ; choix numérique, pas une hypothèse physique."
+    source: "RO_projet_notes 6.7 (M3)"
+
+# --- Q-E : réseaux de flot de l'escale de Marseille (passagers par heure) ---
+# Terminal : Marseille Provence Cruise Terminal (MPCT), môle Léon Gourret.
+# Aucun débit chiffré public trouvé le 13 novembre 2026 (data/A_RECUPERER.md) : TOUTES les
+# capacités ci-dessous sont des ordres de grandeur (H), à remplacer en E4.
+# Format des arcs : [origine, extrémité, capacité].
+marseille:
+  debarquement:
+    statut: H
+    source_noeud: navire
+    puits_noeud: ville
+    arcs:
+      - [navire, passerelle_avant, 1200]      # 1 passager toutes les 3 s par passerelle
+      - [navire, passerelle_arriere, 1200]    # idem ; 2 passerelles posées (H)
+      - [passerelle_avant, hall, 1500]        # couloir du terminal, plus large qu'une passerelle
+      - [passerelle_arriere, hall, 1500]
+      - [hall, quai_autocars, 1800]           # cheminement vers les autocars d'excursion
+      - [hall, arret_navettes, 1000]          # cheminement vers les navettes du centre-ville
+      - [hall, sortie_pietons, 400]           # taxis et piétons
+      - [quai_autocars, ville, 1600]          # 8 emplacements x 50 places x 4 départs par heure
+      - [arret_navettes, ville, 900]          # 3 emplacements x 50 places x 6 départs par heure
+      - [sortie_pietons, ville, 400]
+    justification: "Passerelle : file continue d'une personne toutes les 3 s. Autocars : 50 places, un autocar chargé et parti en 15 min par emplacement. Navettes : rotation de 10 min. Nombres d'emplacements et de passerelles non sourcés."
+    source: "Aucune (ordres de grandeur) ; à chercher : croisiere-mpct.com, marseille-port.fr"
+  embarquement:
+    statut: H
+    source_noeud: ville
+    puits_noeud: navire
+    arcs:
+      - [ville, quai_autocars, 1600]          # retour des autocars : mêmes emplacements
+      - [ville, arret_navettes, 900]
+      - [ville, sortie_pietons, 400]
+      - [quai_autocars, hall, 1800]
+      - [arret_navettes, hall, 1000]
+      - [sortie_pietons, hall, 400]
+      - [hall, controle_surete, 1500]         # 6 lignes de contrôle x 250 passagers par heure
+      - [controle_surete, passerelle_avant, 1500]
+      - [controle_surete, passerelle_arriere, 1500]
+      - [passerelle_avant, navire, 1200]
+      - [passerelle_arriere, navire, 1200]
+    justification: "Même réseau en sens inverse, plus le contrôle de sûreté avant de remonter à bord (portique et bagages à main : 250 passagers par heure et par ligne, 6 lignes)."
+    source: "Aucune (ordres de grandeur) ; à chercher : croisiere-mpct.com, marseille-port.fr"
+
+# =====================================================================================
+# Étape E5a (15 et 16 novembre 2026) : paramètres de Q-B (choix des escales, PLNE) et de
+# Q-D (routage météo, Dijkstra). Mêmes règles : valeur, statut, justification, source.
+# =====================================================================================
+
+planification:
+  v_kn:
+    valeur: 18.0
+    statut: H
+    justification: "Vitesse de planification commune à Q-B (durée d'un trajet = distance / vitesse) et à Q-D (vitesse constante sur la grille). Au-dessus de la plus forte vitesse imposée par l'horaire publié (17,2 noeuds, tronçon T4), 3,8 noeuds sous la vitesse de service (21,8 noeuds) : marge de rattrapage. Les vitesses réelles sont fixées ensuite par l'audit de l'horaire (Q-C). À tester à 21,8 noeuds."
+    source: "RO_projet_notes 6.7 (M2 : vitesse de planification (H), au plus la vitesse de service) ; 00.3 (vitesses publiées)"
+  facteur_detour:
+    valeur: 1.15
+    statut: H
+    justification: "Distance entre deux ports sans route searoute = orthodromie x 1,15. Facteurs constatés sur les 6 tronçons searoute : 1,007 à 1,194. Sous-estime les trajets qui contournent une île (La Valette - Naples). Remplacé en E5 par les distances de la grille maritime."
+    source: "RO_projet_notes 6.5 et 00.3"
+
+navire_meteo:
+  hs_max_m:
+    valeur: 5.0
+    statut: H
+    justification: "Seuil de sécurité : au-delà (mer très forte, code 6 de l'OMM), l'arête de la grille est interdite. Seuil de compagnie, non sourcé."
+    source: "RO_projet_notes 6.4 (hs_max_m)"
+  hs_confort_m:
+    valeur: 2.5
+    statut: H
+    justification: "Seuil de confort des passagers : limite entre mer agitée (code 4 de l'OMM) et mer forte (code 5). Même seuil que le test E1.0."
+    source: "RO_projet_notes 6.4, 6.5 et 00.11"
+
+selection:
+  delta_substitut_h:
+    valeur: 3.0
+    statut: H
+    justification: "Demi-largeur de la fenêtre d'un port de substitution, autour du créneau de l'escale qu'il remplace. Plus large que la fenêtre commerciale (escales.delta_fenetre_h, 1 h) : le programme du port de remplacement est refait, mais l'escale reste dans la même demi-journée pour les passagers. À tester de 1 à 4 h."
+    source: "Aucune (hypothèse de modélisation)"
+  penalite_supprimee_usd_par_pax:
+    valeur: 50.0
+    statut: H
+    justification: "Pénalité d'une escale prévue supprimée sans remplacement, par passager (navire plein, navire.pax_max) : geste commercial et excursions perdues. Ordre de grandeur sans source ; le résultat est donné avec le seuil à partir duquel la décision change."
+    source: "Aucune (ordre de grandeur) ; RO_projet_notes 6.7 (M2 : p_p (H), à tester en sensibilité)"
+  penalite_substitution_usd_par_pax:
+    valeur: 20.0
+    statut: H
+    justification: "Pénalité d'une escale remplacée, par passager : excursions à réorganiser, escale moins attendue. Plus faible que la pénalité de suppression (une escale remplacée vaut mieux qu'une escale perdue)."
+    source: "Aucune (ordre de grandeur) ; RO_projet_notes 6.7 (M2 : q_s < p_p)"
+  rattachement:
+    valeur:
+      ITPMO: [MTMLA, ITCAG]
+      ITNAP: [ITCVV]
+      ITLIV: [ITGOA, ITCVV]
+      FRMRS: [FRTLN, ITGOA]
+      ESBCN: [ESTAR, ESVLC, ESPMI]
+    statut: H
+    justification: "r(s) : pour chaque escale prévue, les ports de substitution qui peuvent la remplacer (proximité géographique, rôles de 6.6.3). Un port rattaché à deux escales (Gênes, Civitavecchia) est dédoublé : une copie par escale."
+    source: "RO_projet_notes 6.6.3 (rôles) et 6.7 (M2)"
+  q1_repli:
+    valeur:
+      MTMLA: compatible
+      ITCAG: compatible
+      ITCVV: compatible
+      ITGOA: compatible
+      FRTLN: compatible
+      ESVLC: compatible
+      ESTAR: compatible
+      ESPMI: compatible
+    statut: H
+    justification: "Repli tant que data/ports.csv (World Port Index) n'existe pas, et pour les ports que Q1 classe « inconnu » : les 8 substituts sont supposés compatibles avec le navire (315,83 m ; 8,75 m de tirant d'eau). NON VÉRIFIÉ port par port. Dès que data/ports.csv existe, la fonction compatibilite_q1 décide ; un port « incompatible » est toujours écarté."
+    source: "Aucune ; à remplacer par Q1 (src/data/fetch_ports.py, puis Neo4j en E2)"
+  scenarios:
+    valeur:
+      marseille_ferme: [FRMRS]
+      palerme_ferme: [ITPMO]
+      marseille_et_toulon_fermes: [FRMRS, FRTLN]
+    statut: H
+    justification: "Ports fermés pendant toute la croisière. Marseille : Mistral (histoire H3). Palerme : tempête dans le canal de Sicile. Troisième cas : le Mistral ferme aussi Toulon, le substitut le plus proche."
+    source: "RO_projet_notes 6.0 (H2, H3)"
+
+routage:
+  pas_grille_deg:
+    valeur: 0.5
+    statut: reel
+    justification: "Pas de la grille maritime = pas de la grille ERA5-Ocean (constaté en E1.0) : chaque noeud est une cellule de la réanalyse."
+    source: "RO_projet_notes 6.7 (M1) et 00.8 (cellules ERA5)"
+  zone:
+    valeur: {lat_min: 35.0, lat_max: 45.0, lon_min: -1.0, lon_max: 16.5}
+    statut: reel
+    justification: "Rectangle qui contient les 14 ports de 6.6.3 (Valence à l'ouest, La Valette au sud-est, Gênes au nord)."
+    source: "RO_projet_notes 6.6.3"
+  voisinage:
+    valeur: 16
+    statut: reel
+    justification: "Choix numérique. 8 voisins (6.7) plus les 8 « sauts de cavalier » : 16 caps possibles au lieu de 8. Écart avec searoute sur les 6 tronçons : -5 % à +7 % (16 voisins) contre +0,3 % à +9,4 % (8 voisins, toujours trop long). Mettre 8 pour revenir à la formulation de 6.7."
+    source: "Mesure du 15 novembre 2026 (RO_projet_notes 00.13)"
+  rayon_acces_port_nm:
+    valeur: 40.0
+    statut: H
+    justification: "Un port est relié à tous les noeuds de mer à moins de 40 milles nautiques dont le segment d'accès passe au plus à 30 % sur la terre (25 % jusqu'au 18/11/2026) (le port lui-même est à terre). Un seul noeud (le plus proche, 6.7) impose parfois un départ dans la mauvaise direction : +15 % sur Naples - Livourne."
+    source: "Mesure du 15 novembre 2026 (RO_projet_notes 00.13)"
+  part_terre_acces_max:
+    valeur: 0.30
+    statut: H
+    justification: "Voir rayon_acces_port_nm. Porté de 0,25 à 0,30 le 18/11/2026 (décision D-E1-12) : avec les coordonnées du World Port Index, l'accès nord-ouest de Palerme (et celui de Tarragone) passait de 4 à 5 points de terre sur 19 (0,21 -> 0,26) et basculait au-dessus de 0,25 ; T1 sur la grille passait alors à +10,9 % de searoute. À 0,30 : les six tronçons restent dans la tolérance, les résultats de 00.14 bougent de moins de 0,3 mille."
+    source: "Idem"
+  jeux_de_poids:
+    valeur:
+      economique: {carburant: 0.6, duree: 0.2, confort: 0.2}
+      ponctuel: {carburant: 0.2, duree: 0.6, confort: 0.2}
+      confort: {carburant: 0.2, duree: 0.2, confort: 0.6}
+      equilibre: {carburant: 0.34, duree: 0.33, confort: 0.33}
+    statut: H
+    justification: "Somme pondérée sur carburant, durée et confort (4 jeux, 00.5). Les émissions sont proportionnelles au carburant : un jeu « vert » serait le jeu « économique ». La sécurité n'est pas pondérée : c'est une contrainte dure (arêtes interdites)."
+    source: "RO_projet_notes 6.7 (M5)"
+  champs_provisoires:
+    statut: H
+    justification: "Champs de vagues ANALYTIQUES, sans réalité météorologique : Hs = fond + (pic - fond) x exp(-(distance / rayon)^2) autour d'un centre. Ils servent à tester le code. Remplacés en E5 par ERA5-Ocean (tempête Harry, pire semaine des 30 ans), sur la même grille."
+    source: "Aucune (provisoire)"
+    valeur:
+      calme: {fond_m: 0.5, bosses: []}
+      # bosses : [latitude, longitude, Hs au centre (m), rayon (milles nautiques)]
+      mistral_lion: {fond_m: 1.0, bosses: [[42.0, 4.5, 6.5, 70.0]]}
+      mistral_fort: {fond_m: 1.5, bosses: [[43.0, 5.25, 7.5, 80.0]]}
+      tempete_sicile: {fond_m: 1.5, bosses: [[37.5, 12.5, 7.5, 90.0]]}
+
+# =====================================================================================
+# Étape E5b (15 et 16 novembre 2026) : scénarios d'horaire impossible (Phase I, Farkas)
+# et multi-objectif. Mêmes règles : valeur, statut, justification, source.
+# =====================================================================================
+
+infaisabilite:
+  scenarios:
+    statut: H
+    justification: "Scénarios PROVISOIRES pour l'audit Q-C. Tous partent du champ analytique tempete_sicile (routage.champs_provisoires) sur le tronçon La Goulette - Palerme : la distance du tronçon devient searoute + allongement de la route sûre de Q-D (calculé sur la grille, environ +70 milles). v_max_kn : vitesse plafonnée par le commandant sur ce tronçon en mer forte (jusqu'à 4,7 m sur la route sûre) : ordres de grandeur SANS SOURCE ; le résultat à présenter est le seuil de vitesse (seuil_vitesse), pas ces valeurs. delta_arrivee_h : retard toléré à l'arrivée (3 h, la tolérance d'un port de substitution, selection.delta_substitut_h), la fenêtre de départ restant à +/- 1 h pour ne pas décaler Naples. Remplacés en E5 par ERA5-Ocean (tempête Harry)."
+    source: "RO_projet_notes 00.13 (Q-D) ; étape E5b"
+    valeur:
+      contournement_seul:
+        description: "tempête dans le canal de Sicile, route contournée, navire à sa vitesse maximale"
+        champ: tempete_sicile
+        troncon: [TNLGN, ITPMO]
+        v_max_kn: null
+        delta_arrivee_h: null
+      mer_forte_16_noeuds:
+        description: "même contournement, vitesse plafonnée à 16 noeuds par la mer"
+        champ: tempete_sicile
+        troncon: [TNLGN, ITPMO]
+        v_max_kn: 16.0
+        delta_arrivee_h: null
+      mer_forte_16_noeuds_retard_tolere:
+        description: "comme le précédent, avec 3 h de retard tolérées à l'arrivée à Palerme"
+        champ: tempete_sicile
+        troncon: [TNLGN, ITPMO]
+        v_max_kn: 16.0
+        delta_arrivee_h: 3.0
+      mer_tres_forte_14_noeuds_retard_tolere:
+        description: "mer plus dure : 14 noeuds, 3 h de retard tolérées à l'arrivée à Palerme"
+        champ: tempete_sicile
+        troncon: [TNLGN, ITPMO]
+        v_max_kn: 14.0
+        delta_arrivee_h: 3.0
+
+multiobjectif:
+  situation:
+    statut: H
+    justification: "Situation PROVISOIRE pour comparer des plans (M5). champ : champ analytique de routage.champs_provisoires. duree_h : la tempête touche les tronçons dont le départ publié tombe dans les 36 premières heures (La Goulette - Palerme et Palerme - Naples), champ figé pendant ce temps, mer du jour ensuite. v_max_kn : vitesse plafonnée sur la part d'un tronçon où Hs dépasse le seuil de confort (même ordre de grandeur sans source que infaisabilite.scenarios). port_menace : l'escale que la tempête met en cause. delta_retard_h : retard toléré à l'arrivée à ce port (tolérance d'un port de substitution, selection.delta_substitut_h). Remplacée en E5 par ERA5-Ocean (tempête Harry)."
+    source: "Étape E5b ; RO_projet_notes 00.14"
+    valeur:
+      champ: tempete_sicile
+      duree_h: 36.0
+      v_max_kn: 16.0
+      port_menace: ITPMO
+      delta_retard_h: 3.0
+
+# =====================================================================================
+# Étape E5c (16 novembre 2026) : rejeu sur la météo réelle (ERA5-Ocean sur la grille).
+# Mêmes règles : valeur, statut, justification, source.
+# =====================================================================================
+
+rejeu:
+  champ_reel:
+    valeur: {mode: passage, marge_h: 3.0}
+    statut: H
+    justification: "Hs d'un noeud quand la météo change pendant la traversée, sans graphe espace-temps (00.5). mode passage (décision de Sarra, 16 novembre 2026) : Hs à l'heure où le navire passerait au noeud (départ publié du tronçon + distance par mer calme sur la grille / vitesse de planification), maximum sur plus ou moins marge_h heures. Un seul champ figé par tronçon : Dijkstra inchangé. marge_h = 3 h : sans source ; couvre un retard ou un détour (3 h à 18 noeuds = 54 milles, l'ordre de grandeur des contournements de 00.13). Autres modes pour la sensibilité : pire (maximum sur toute la traversée), depart (instantané au départ)."
+    source: "Décision du 16 novembre 2026 (RO_projet_notes 00.8, 00.15)"
+  rejeux:
+    valeur:
+      harry: {periode: harry_2026, depart: "2026-01-15"}
+    statut: H
+    justification: "Tempête Harry (16 au 23 janvier 2026 ; perturbations des croisières du 19 au 21) : la boucle est rejouée au départ du jeudi 15 janvier 2026 (décision de Sarra, 16 novembre 2026), croisière du 15 au 22, couverte par la période téléchargée (14 au 25 janvier). La boucle n'existe pas en hiver : l'horaire publié de l'été 2026 est rejoué tel quel, en heures depuis l'appareillage (17:00 UTC). La pire semaine des 30 ans se rejoue en donnant sa date de départ (AAAA-MM-JJ) à la place du nom."
+    source: "RO_projet_notes 6.0 (H2), 6.14 (tempête Harry) ; étape E5c"
+  attente_retour:
+    valeur: {pas_h: 1.0, horizon_h: 72.0}
+    statut: H
+    justification: "Option 1 (décision de Sarra, 17 novembre 2026) : quand aucune route sûre ne relie la dernière escale à La Goulette (port d'attache, absent de la PLNE de Q-B), le navire attend à quai et part à la première heure où Dijkstra trouve une route sûre (src/weather/real_field.py, attente_retour). pas_h = 1 h : résolution des données ERA5-Ocean (horaires) ; les fenêtres de passage sont arrondies à l'heure, un pas plus fin ne change pas le champ, un pas plus grand surestime l'attente d'au plus un pas. horizon_h = 72 h : (1) les perturbations des croisières pendant la tempête Harry ont duré 3 jours (19 au 21 janvier 2026) ; (2) au-delà, le retour aurait plus de 2 jours de retard : la croisière suivante (départ du jeudi 17:00 UTC) perdrait plus de 2 de ses 7 jours, la décision change de nature (annulation, croisière raccourcie) et sort de l'outil ; (3) les données le permettent : la fenêtre de passage du noeud le plus éloigné de Barcelone reste dans la période téléchargée jusqu'à 127 h d'attente pour une semaine de 14 jours (fetch_grid --semaine), 79 h pour la période de Harry, 7 h seulement pour l'ancienne semaine de 9 jours. Attente à quai au gazole marin : Barcelone n'a pas de branchement électrique (escales.branchement_quai)."
+    source: "Décision du 17 novembre 2026 (RO_projet_notes 00.8) ; tempête Harry : RO_projet_notes 6.0 (H2), 6.14"
+  ports_fermes:
+    valeur: inaccessibilite_au_creneau
+    statut: reel
+    justification: "Règle de calcul de F pour Q-B (décision de Sarra, 16 novembre 2026) : un port est fermé si aucune route sûre (Hs <= navire_meteo.hs_max_m) n'y mène depuis l'escale précédente, dans le champ de son créneau. Aucune hypothèse nouvelle : pas de seuil d'accostage (le Hs aux abords du port pendant l'escale est affiché, sans décider)."
+    source: "Décision du 16 novembre 2026 (RO_projet_notes 00.8, 00.15)"
+  pire_semaine:
+    valeur: exposition_de_la_boucle
+    statut: reel
+    justification: "Critère de la pire semaine des 30 ans (décision de Sarra, 16 novembre 2026) : pour chaque jeudi de 1996 à 2025, on fait naviguer l'horaire publié ; classement par heures de mer au-delà de Hs_max, puis au-delà du seuil de confort, puis Hs moyen rencontré (src/weather/worst_week.py). Sévérité moyenne et pic absolu calculés pour contrôle."
+    source: "Décision du 16 novembre 2026 (RO_projet_notes 00.8, 00.15)"
+  fermetures_reelles:
+    valeur:
+      harry:
+        MTMLA: "La Valette : escale supprimée pour le MSC World Europa ; le Silver Muse y reste à quai"
+        TNLGN: "La Goulette : escale supprimée pour le Silver Muse"
+        ITCAG: "Cagliari : escale supprimée pour le Silver Muse"
+    statut: reel
+    justification: "Décisions réelles des compagnies pendant la tempête Harry, parmi nos 14 ports (Messine, aussi supprimée pour le MSC World Europa, n'est pas dans la liste). Affichées à côté du F calculé, pour comparer ; elles n'entrent pas dans F. Le jour exact de chaque suppression reste à relever dans les articles (19 au 21 janvier 2026)."
+    source: "Cruise Mummy et CruiseHive, janvier 2026 (RO_projet_notes 6.0 H2, 6.14)"
+
+# =====================================================================================
+# Étape E2 : graphe de connaissances Neo4j (src/kg/, neo4j/*.cypher).
+# Mêmes règles : valeur, statut, justification, source. Décisions D-E2-01 à D-E2-07.
+# =====================================================================================
+graphe:
+  route_id:
+    valeur: BOUCLE_LGN_2026
+    statut: reel
+    justification: "Identifiant du noeud Route de la boucle réelle de 7 nuits au départ de La Goulette (été 2026). Les tronçons s'appellent BOUCLE_LGN_2026_T1 à _T6 (même numérotation qu'en E1.0)."
+    source: "RO_projet_notes 6.0 et 00.3"
+  depart_reference:
+    valeur: "2026-06-04"
+    statut: reel
+    justification: "Croisière dont l'horaire publié (UTC) donne les heures des tronçons, comptées depuis l'appareillage. Les 19 départs ont le même horaire en UTC (00.8, 13 novembre 2026)."
+    source: "data/horaire_publie_utc.csv"
+  scenarios_meteo:
+    valeur: [harry, "2005-01-13", "2003-01-30"]
+    statut: reel
+    justification: "Scénarios météo chargés dans les noeuds WeatherZone : événements réels seulement (D-E2-03) ; le climat sur 30 ans sera ajouté en E3 (Q-A). Mêmes noms que l'option --rejeu de real_field.py. Un scénario dont le parquet de la grille manque est signalé et sauté."
+    source: "RO_projet_notes 00.15, 00.16 ; data/weather/grille/*.parquet"
+  fenetre_zones:
+    valeur: croisiere
+    statut: H
+    justification: "Hs d'une zone pour un scénario : maximum (hs_m) et moyenne (hs_mean_m) sur les noeuds de mer de la grille situés dans le rectangle de la zone, à toutes les heures de la croisière rejouée (appareillage, puis 158 h jusqu'au retour publié à La Goulette, bornes comprises), plus la part des valeurs au-delà du seuil de confort. Prudent : la zone est jugée sur sa pire heure, même si le navire n'y passe pas à cette heure-là (le passage réel est l'affaire de Q-D)."
+    source: "D-E2-03 ; 6.6.4"
+
+# =====================================================================================
+# Étape E3 : calendrier climatique (Q-A), src/climate.py. Décisions D-E3-01 à D-E3-08.
+# Seuil de confort : navire_meteo.hs_confort_m (2,5 m), le même que partout ailleurs.
+# =====================================================================================
+climat:
+  annees:
+    valeur: [1996, 2025]
+    statut: reel
+    justification: "30 années complètes d'ERA5-Ocean, les mêmes qu'en E1.0 et E1 (10 958 jours, aucun jour manquant)."
+    source: "data/weather/era5_ocean_journalier_1996_2025.parquet ; RO_projet_notes 00.8 (17 et 18 novembre 2026)"
+  agregation_troncon:
+    valeur: part_du_troncon
+    statut: H
+    justification: "Choix de Sarra (19 novembre 2026, D-E3-01). Un jour, la valeur d'un tronçon est la PART de ses cellules de route où le Hs maximal journalier dépasse le seuil : chaque cellule compte autant. P(Hs > seuil) du tronçon = part attendue du tronçon en mer forte. Comparable entre tronçons quel que soit leur nombre de cellules (3 à 9). Les cellules ajoutées seulement pour le contrôle E1.0 (sans position sur la route) sont écartées, comme dans worst_week.py. Écartés : le pire point (grossit avec le nombre de cellules) et le point du milieu (ignore 21 cellules sur 27)."
+    source: "data/weather/cellules_troncons.csv (colonne frac) ; D-E3-01"
+  lissage_semaines:
+    valeur: 3
+    statut: H
+    justification: "Moyenne mobile centrée sur 3 semaines (semaine précédente, semaine, semaine suivante), circulaire (la semaine 52 touche la semaine 1), pondérée par le nombre de jours. 30 ans x 7 jours = 210 jours par semaine : sans lissage, une seule tempête fait bouger une semaine de plusieurs points."
+    source: "RO_projet_notes 00.3 (Q-A)"
+  bootstrap:
+    valeur: {tirages: 5000, graine: 2026, niveau: 0.95}
+    statut: reel
+    justification: "Intervalle de confiance par rééchantillonnage des ANNÉES entières (une tempête dure plusieurs jours : les jours d'une même année ne sont pas indépendants). Mêmes réglages qu'en E1.0 : 5 000 tirages, graine 2026, intervalle à 95 % par les centiles 2,5 et 97,5."
+    source: "RO_projet_notes 00.8 (12 novembre 2026, règle de lecture d'E1.0)"
+  saison:
+    valeur: {debut: "06-04", fin: "10-15", fin_e10: "10-08", semaines: [23, 41]}
+    statut: reel
+    justification: "Saison réelle de la boucle : départs du 4 juin au 8 octobre 2026, dernier retour à La Goulette le 15 octobre à 07:00 UTC (00.8, 13 novembre 2026). Calcul par jour : 4 juin au 15 octobre ; fin_e10 = 8 octobre, définition du test E1.0, gardée pour retrouver 00.11. Calcul par semaine : semaines 23 (4 au 10 juin) à 41 (8 au 14 octobre) ; la semaine 42 commence le 15 octobre (D-E3-02 : correction du « 23 à 42 » des notes)."
+    source: "data/horaire_publie_utc.csv ; RO_projet_notes 00.8 ; D-E3-02"
+  mois_hiver:
+    valeur: [12, 1, 2]
+    statut: reel
+    justification: "Hiver météorologique (décembre à février), comme en E1.0, pour le contraste hiver / saison."
+    source: "RO_projet_notes 00.8 (12 novembre 2026)"
+  regle_navigable:
+    valeur: niveau_saison
+    statut: H
+    justification: "Choix de Sarra (19 novembre 2026, D-E3-03). Une semaine est navigable sur un tronçon si sa P(Hs > seuil) lissée ne dépasse pas celle de la pire semaine de la saison réelle sur ce tronçon : le risque que l'armateur accepte déjà. Aucun seuil inventé. Par construction, toute la saison est navigable : l'information est dans les semaines HORS saison qui restent sous ce niveau."
+    source: "D-E3-03"
+  sensibilite_seuil:
+    valeur: 0.20
+    statut: H
+    justification: "Seuil de confort testé à plus ou moins 20 % (2,0 m et 3,0 m autour de 2,5 m), comme Suo et al. (2026) pour leurs seuils opérationnels."
+    source: "RO_projet_notes 8.2 ; docs/BIBLIOGRAPHIE.md (A1)"
+
+# =====================================================================================
+# Étape E5 : réagir sur les données réelles (src/models/reagir.py). Décisions D-E5-01 à D-E5-08.
+# Mêmes règles : valeur, statut, justification, source.
+# =====================================================================================
+reagir:
+  seuils_hs_max:
+    valeur: [5.0, 4.0, 3.5]
+    statut: H
+    justification: "Sensibilité au seuil de sécurité navire_meteo.hs_max_m (5,0 m, H, sans source) : 5,0 m (mer très forte, code 6 de l'OMM), 4,0 m (sous les 4,12 m de Barcelone et les 4,40 m de Palma pendant Harry, 00.15) et 3,5 m (milieu du code 5, mer forte). Question : à partir de quel seuil l'outil retrouve-t-il les décisions réelles des compagnies en janvier 2026 ? Le seuil de bascule exact de chaque passage est aussi calculé (chemin minimax, reagir.seuil_bascule)."
+    source: "Consigne de l'étape E5 (Sarra, 19 novembre 2026) ; RO_projet_notes 00.15"
+  distances_qb:
+    valeur: grille
+    statut: H
+    justification: "Distances entre ports de la PLNE de Q-B en E5 : grille maritime par mer calme (routing.distances_ports, Dijkstra) au lieu de searoute ou de l'orthodromie x 1,15 (H). Prévu en section 7.3 des notes (E5) ; en E5a, mêmes décisions avec les deux jeux de distances (00.13). Mettre « provisoires » pour revenir aux distances de E5a."
+    source: "RO_projet_notes 7.3 (E5) et 00.13"
+  decisions_reelles:
+    statut: H
+    justification: "Décisions réelles des compagnies pendant la tempête Harry, traduites en passages testables sur notre grille (origine et destination parmi nos 14 ports). L'outil juge avec la météo RÉELLE (réanalyse ERA5-Ocean) ; les compagnies ont décidé sur les PRÉVISIONS (World Europa : changement confirmé le 17 janvier). Les heures de départ ne sont pas publiées : valeurs (H), l'heure locale de 18:00 habituelle des départs du soir. attendu : « fermé » si la compagnie n'a pas fait ce passage, « ouvert » si elle l'a fait. Messine (escale supprimée du MSC World Europa le 20 janvier) n'est pas parmi nos 14 ports : non évaluée. Proxy (H) : le World Europa venait de Messine ; on teste le départ de Naples, où il était réellement le 20 janvier."
+    source: "Cruise Mummy, « Cyclone Harry forces widespread cruise disruption as MSC and Silversea alter Mediterranean itineraries » ; CruiseHive, « MSC World Europa blocked from port calls by Mediterranean cyclone » (janvier 2026, docs/BIBLIOGRAPHIE.md)"
+    valeur:
+      harry:
+        - id: SM_LA_VALETTE_LA_GOULETTE
+          navire: Silver Muse (Silversea)
+          origine: MTMLA
+          arrivee: TNLGN
+          depart_utc: "2026-01-19T17:00Z"
+          attendu: ferme
+          attente_reelle_min_h: 34.0
+          decision: "Reste à quai à La Valette (escale de nuit du 18 au 19 janvier prolongée ; encore à quai le 21 janvier à 4 h, houle d'environ 4,7 m) ; La Goulette (20 janvier) supprimée."
+        - id: SM_LA_GOULETTE_CAGLIARI
+          navire: Silver Muse (Silversea)
+          origine: TNLGN
+          arrivee: ITCAG
+          depart_utc: "2026-01-20T17:00Z"
+          attendu: ferme
+          decision: "Cagliari (21 janvier) supprimée : « devenue impossible » (conséquence aussi de l'attente à La Valette)."
+        - id: WE_NAPLES_LA_VALETTE
+          navire: MSC World Europa (MSC)
+          origine: ITNAP
+          arrivee: MTMLA
+          depart_utc: "2026-01-20T17:00Z"
+          attendu: ferme
+          decision: "La Valette (21 janvier) supprimée, remplacée par Palerme ; Messine (20 janvier) remplacée par Naples. Changement confirmé le 17 janvier, sur prévision."
+        - id: WE_NAPLES_PALERME
+          navire: MSC World Europa (MSC)
+          origine: ITNAP
+          arrivee: ITPMO
+          depart_utc: "2026-01-20T17:00Z"
+          attendu: ouvert
+          decision: "Palerme (21 janvier) desservie à la place de La Valette : passage réellement fait."

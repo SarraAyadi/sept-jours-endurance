@@ -1,0 +1,46 @@
+# --- Secrets ---
+.env
+.streamlit/secrets.toml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Données volumineuses ou téléchargées (régénérables par les scripts de E1) ---
+# Les CSV de data/ (ports, tronçons, règles) SONT versionnés : ils sont petits et sourcés.
+data/raw/*
+!data/raw/.gitkeep
+# Exception (18 novembre 2026) : copie du World Port Index versionnée, car le portail officiel
+# (msi.nga.mil) était en maintenance et la copie vient d'un miroir (voir data/SOURCES.md, ligne 5).
+!data/raw/UpdatedPub150.csv
+data/weather/*.parquet
+
+# --- Rapport LaTeX : fichiers intermédiaires ---
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.synctex.gz
+report/*.fls
+report/*.fdb_latexmk
+
+# --- Systèmes et éditeurs ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# E1.0 et E1 : cache, données météo et résultats locaux (régénérables par les scripts)
+data/cache/
+data/weather/*
+!data/weather/.gitkeep
+resultats/
+# E2 : fichiers préparés pour LOAD CSV (régénérés par python -m src.kg.chargeur)
+data/kg/genere/
+# Préparation personnelle, non rendue (D-E2-10)
+docs/RO_projet_notes.md
+docs/Remarques_soutenance_RO.md

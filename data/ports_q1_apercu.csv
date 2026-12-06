@@ -1,0 +1,15 @@
+id,name,role,statut_q1,marge_profondeur_m,marge_longueur_m,longueur_non_limitee,donnees_manquantes
+TNLGN,Tunis-La Goulette,boucle,inconnu,0.05,,False,longueur
+ITPMO,Palerme,boucle,inconnu,2.75,,False,longueur
+ITNAP,Naples,boucle,inconnu,1.42,,False,longueur
+ITLIV,Livourne,boucle,compatible,3.25,44.17,False,
+FRMRS,Marseille,boucle,inconnu,2.15,,False,longueur
+ESBCN,Barcelone,boucle,compatible,0.95,,True,
+MTMLA,La Valette,substitut,compatible,1.75,44.17,False,
+ITCAG,Cagliari,substitut,inconnu,2.15,,False,longueur
+ITCVV,Civitavecchia,substitut,inconnu,3.55,,False,longueur
+ITGOA,Gênes,substitut,compatible,1.25,,True,
+FRTLN,Toulon,substitut,compatible,0.25,24.17,False,
+ESVLC,Valence,substitut,inconnu,4.75,,False,longueur
+ESTAR,Tarragone,substitut,compatible,9.25,46.17,False,
+ESPMI,Palma de Majorque,substitut,inconnu,2.75,,False,longueur
