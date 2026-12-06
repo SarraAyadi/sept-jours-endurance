@@ -264,11 +264,10 @@ SOURCES: dict[str, dict] = {
                date="20 Nov 2026", repris="Same decisions for World Europa; red alerts in Sicily and Sardinia.",
                ou={4: "real precedent"}),
     # ------------------------------------------------------------------ cours
-    "C1": dict(section="cours", court="Abdeljaoued-Tej, RO slides", titre="Recherche opérationnelle (slides)",
-               auteurs="Dr I. Abdeljaoued-Tej, ESSAI", annee="2026", lieu="course document", url=None, date="",
+    "C1": dict(section="cours", court="RO course slides, ESSAI", titre="Recherche opérationnelle (slides)",
+               auteurs="ESSAI", annee="2026", lieu="course document", url=None, date="",
                repris="Linear programming, duality, integer programming, graphs, shortest path, flows.",
-               ou={3: "linear program and duality; maximum flow", 4: "Dijkstra, connectivity, integer program",
-                   5: "comparing plans: weighted sum, Pareto"}),
+               ou={3: "linear program and duality; maximum flow", 4: "Dijkstra, connectivity, integer program"}),
     "C2": dict(section="cours", court="TD of linear programming n° 1", titre="TD Programmation linéaire n° 1",
                auteurs="ESSAI", annee="2026", lieu="course document", url=None, date="",
                repris="Exercise Q10 (z* = 90) used to check the solver and the sign of the duals.",
@@ -411,5 +410,6 @@ def cle_naturelle(i: str) -> tuple:
 def par_page(numero: int) -> list[tuple[str, dict, str]]:
     """Les sources d'un chapitre : (id, source, ce qui sert ici), articles d'abord, ordre naturel."""
     ordre = [s[0] for s in SECTIONS]
-    out = [(i, s, s["ou"][numero]) for i, s in SOURCES.items() if numero in s["ou"]]
+    # E8 (D-E8-05) : les documents de cours restent sur la page « Sources », pas en bas des chapitres.
+    out = [(i, s, s["ou"][numero]) for i, s in SOURCES.items() if numero in s["ou"] and s["section"] != "cours"]
     return sorted(out, key=lambda x: (ordre.index(x[1]["section"]), cle_naturelle(x[0])))

@@ -99,7 +99,7 @@ for p in M["plans"]:
 st.markdown("**The plans on the table**")
 commun.intro("<b>Every plan the tool considered for this storm.</b> Unsafe or impossible plans are crossed out "
              "first; then four sets of priorities (cheapest, on time, comfort, balanced) vote among the safe ones "
-             "(weighted sum, " + commun.cite("C1") + ").")
+             "(weighted sum).")
 st.markdown('<div class="plans">' + "".join(cartes) + "</div>", unsafe_allow_html=True)
 if rec:
     st.markdown("**Four priorities vote**")

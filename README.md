@@ -3,6 +3,10 @@
 Operations Research (OR) project, ESSAI (École Supérieure de la Statistique et de l'Analyse de l'Information, Higher School of Statistics and Information Analysis), University of Carthage.
 Lecturer: Dr Ines Abdeljaoued-Tej. Individual project. Submission and defence: 7 December 2026.
 
+**Online dashboard: https://sept-jours-endurance.streamlit.app** (5 chapters and a Sources page).
+The online version reads the result files of this repository; the live Neo4j graph runs only on the local machine (Docker), so the two Neo4j graphs are shown from their Neo4j Browser exports (D-E8-01).
+After 12 hours without a visit, the app goes to sleep: click "Yes, get this app back up!" and wait about one minute while it warms up.
+
 ## The idea
 
 A decision-support tool for the **MSC Meraviglia** on its real summer 2026 loop from **La Goulette** (Palermo, Naples, Livorno, Marseille, Barcelona, one day at sea, return; departures every Thursday from 4 June to 8 October 2026).
@@ -39,7 +43,8 @@ Multi-objective: normalised weighted sum of fuel, duration and comfort, with 4 s
 | E3 | Climate calendar (Q-A): `src/climate.py`, 52 weeks × 6 legs, intervals by resampling the years, black-and-white heatmap, threshold sensitivity; 16 tests | Done |
 | E4, E5 | Models rerun on real data (Neo4j graph); Harry replay compared with real decisions; fuel calibrated on EU MRV | Done |
 | E6 | "Pit wall" dashboard, 5 pages (`app/`), demo in under 2 minutes with no external network (`docs/DEMONSTRATION.md`); 12 tests | Done |
-| E7 | LaTeX report and defence | Not done |
+| E7 | A0 poster (replaces the written report) and defence, 7 December 2026 | Poster done |
+| E8 | Dashboard online on Streamlit Community Cloud; result files and the grid weather of the 3 replayed weeks versioned (D-E8-01 to D-E8-05) | Done |
 
 ## Project structure
 

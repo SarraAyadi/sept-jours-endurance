@@ -105,7 +105,7 @@ g, d = st.columns([2, 3])
 with g:
     commun.intro("<b>What one hour less in each port is worth.</b> A linear program re-plans the timetable at the "
                  "lowest fuel cost; for each stop, it tells which rule holds it and what one hour of slack would save "
-                 "(duality, " + commun.cite("C1") + ").")
+                 "(duality).")
     st.plotly_chart(gr.barres_heure_moins(vh), config=gr.CONFIG, width="stretch")
     _n_min = int((vh.famille == "escale_min").sum())
     commun.cle_de_lecture(
@@ -119,7 +119,7 @@ with d:
     st.markdown(f'<div class="sonde-mrs"><b>{nb(fl["s_min_h"], 2)} h</b>everyone off and back on in Marseille '
                 f'({part:.0%} of guests ashore)</div>', unsafe_allow_html=True)
     commun.intro("<b>How fast the guests can get off in Marseille.</b> Each arrow is one step from the ship to the "
-                 "city, with its capacity; the narrowest point (the maximum flow, " + commun.cite("C5") + ") sets the "
+                 "city, with its capacity; the narrowest point (the maximum flow) sets the "
                  "minimum stop. Capacities are assumptions (H): the terminal " + commun.cite("D21") + " does not "
                  "publish them.")
     st.plotly_chart(gr.reseau_flot(cfg.v("marseille.debarquement.arcs"), fl["flot_deb"], fl["coupe_deb"],

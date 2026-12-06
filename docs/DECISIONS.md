@@ -653,3 +653,8 @@ Demande de l'enseignante (courriel du 6 décembre 2026) : le tableau de bord fin
 
 ### D-E8-04. Poster inchangé ; le lien est dans le README
 - **Décision (Sarra, 06/12/2026) :** le poster PDF n'est pas recompilé. L'adresse du tableau de bord est ajoutée en tête du `README.md` : le code QR du poster (vers ce dépôt) mène au tableau de bord en un clic. Le courriel à l'enseignante donne aussi le lien.
+
+### D-E8-05. Les documents de cours ne sont plus cités dans le texte des chapitres
+- **Décision (Sarra, 06/12/2026) :** les trois citations de cours dans le texte (Tuning : « duality » et « the maximum flow » ; Briefing : « weighted sum ») sont retirées ; les documents de cours ne figurent plus en bas des chapitres, seulement sur la page Sources. Les slides du cours y sont nommées « RO course slides, ESSAI ».
+- **Raisons :** citer l'enseignante dans l'application qu'elle évalue n'apporte rien ; la mention du Briefing était fausse : la somme pondérée n'est pas dans les slides (le poster la classe « hors cours »), elle est retirée des usages des slides.
+- **Contrôle :** tests de la page Sources et du tableau de bord ; 6 pages sans erreur.
