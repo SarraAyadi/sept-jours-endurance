@@ -668,3 +668,8 @@ Demande de l'enseignante (courriel du 6 décembre 2026) : le tableau de bord fin
 - **Décision (Sarra, 06/12/2026) :** une ligne discrète en bas des 6 pages : « Sarra Ayadi · ESSAI, University of Carthage · Statistical Engineering and Data Analysis, 2nd year · Operations Research project, 2026 » (`app/commun.py`, `credit_auteur` ; appelée par `app/streamlit_app.py` après la page, même si la page s'arrête).
 - **Raison :** l'application en ligne est notée et consultée sans la soutenance ; elle n'affichait nulle part le nom de son autrice.
 - **Contrôle :** la ligne est le dernier élément de chaque page ; 6 pages sans erreur ; tests du tableau de bord.
+
+### D-E8-08. Code QR du poster vers le tableau de bord en ligne (remplace D-E8-04)
+- **Décision (Sarra, 06/12/2026) :** le code QR du poster mène désormais à https://sept-jours-endurance.streamlit.app, et non plus à ce dépôt. Sous les références, le poster donne les deux adresses : « Tableau de bord en ligne : sept-jours-endurance.streamlit.app » et « Code : github.com/SarraAyadi/sept-jours-endurance ». Rien d'autre ne change sur le poster (aucun chiffre, aucun texte). Cette décision remplace D-E8-04 (« poster inchangé »).
+- **Raison :** le tableau de bord en ligne est un livrable noté, consulté à distance ; le code QR y mène directement, sans passer par le README.
+- **Contrôle :** poster recompilé (2 passes), 0 erreur ; hauteurs des colonnes (811, 816 et 811 mm) et plus petit texte (12 pt) inchangés ; code QR décodé depuis le PDF : https://sept-jours-endurance.streamlit.app ; 4,0 cm de côté, 29 modules de 1,38 mm, décodé dans une simulation de photo prise à environ 1,5 m. Une affiche déjà imprimée garde l'ancien code QR (vers ce dépôt, dont le README mène au tableau de bord).
