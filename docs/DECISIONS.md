@@ -658,3 +658,8 @@ Demande de l'enseignante (courriel du 6 décembre 2026) : le tableau de bord fin
 - **Décision (Sarra, 06/12/2026) :** les trois citations de cours dans le texte (Tuning : « duality » et « the maximum flow » ; Briefing : « weighted sum ») sont retirées ; les documents de cours ne figurent plus en bas des chapitres, seulement sur la page Sources. Les slides du cours y sont nommées « RO course slides, ESSAI ».
 - **Raisons :** citer l'enseignante dans l'application qu'elle évalue n'apporte rien ; la mention du Briefing était fausse : la somme pondérée n'est pas dans les slides (le poster la classe « hors cours »), elle est retirée des usages des slides.
 - **Contrôle :** tests de la page Sources et du tableau de bord ; 6 pages sans erreur.
+
+### D-E8-06. Nom de l'enseignante retiré du dépôt ; vérification de la version en ligne
+- **Décision (Sarra, 06/12/2026) :** la ligne « Lecturer » est retirée du `README.md` ; dans `docs/BIBLIOGRAPHIE.md`, la référence C1 devient « Slides du cours de RO, ESSAI ». Plus aucun fichier du dépôt ne nomme l'enseignante (contrôlé par recherche dans tout le dépôt).
+- **Raisons :** mêmes raisons que D-E8-05. **Limite :** les anciens commits contiennent encore la ligne du README ; l'historique n'est pas réécrit (pas de « force push » pour si peu).
+- **Vérification en ligne (06/12/2026) :** https://sept-jours-endurance.streamlit.app s'ouvre dans une fenêtre privée, sans compte ; 6 pages ; Tuning sans citation de cours ; Red flag, Harry à 4,0 m : RED FLAG, 18 h à Marseille. Après un push qui change le code de l'application, le serveur peut garder l'ancienne version : « Manage app », puis « Reboot app ».
