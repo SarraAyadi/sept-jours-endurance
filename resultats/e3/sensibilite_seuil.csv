@@ -1,0 +1,4 @@
+seuil_m,saison_moyenne,hiver_moyenne,meilleure_semaine,meilleure_valeur,pire_semaine,pire_valeur,fenetre_navigable,semaines_navigables_hors_saison,fenetre_calme,decalage_fenetre_calme,part_tirages_saison
+2.0000,0.4026,1.7459,33,0.2403,48,1.9477,18 à 41,5,19 à 37,-4,0.0002
+2.5000,0.1836,1.1266,33,0.0847,5,1.2587,18 à 41,5,19 à 37,-4,0.0002
+3.0000,0.0815,0.6840,33,0.0231,5,0.7683,17 à 41,6,18 à 36,-5,0.0000

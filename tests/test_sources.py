@@ -55,7 +55,8 @@ def test_page_sources_s_affiche():
     assert not at.exception, [e.value for e in at.exception]
     html = " ".join(m.value for m in at.markdown)
     assert html.count('<tr id="src-') == 53 and "Where the data comes from" in html
-    assert html.count("not kept") == 4 and "Downloaded" in html and "Computed by our scripts" in html
+    # 3 « not kept » depuis E8 (6/12/2026) : resultats/ et la météo de la grille entrent dans le dépôt (D-E8-01)
+    assert html.count("not kept") == 3 and "Downloaded" in html and "Computed by our scripts" in html
 
 
 def test_chaque_lien_interne_mene_a_une_ancre(monkeypatch):

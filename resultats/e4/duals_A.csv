@@ -1,0 +1,46 @@
+contrainte,famille,libelle,seq,port_id,ecart_h,dual_usd_par_h,sature
+troncon_1,troncon,enchaînement du tronçon,1,ITPMO,0.0000,1942.1260,True
+vmax_1,vmax,vitesse maximale,1,ITPMO,4.8446,-0.0000,False
+vmin_1,vmin,vitesse minimale,1,ITPMO,5.8917,-0.0000,False
+arr_tot_1,arr_tot,arrivée au plus tôt,1,ITPMO,0.2983,-0.0000,False
+arr_tard_1,arr_tard,arrivée au plus tard,1,ITPMO,1.7017,-0.0000,False
+troncon_2,troncon,enchaînement du tronçon,2,ITNAP,0.0000,1942.1260,True
+vmax_2,vmax,vitesse maximale,2,ITNAP,4.7347,-0.0000,False
+vmin_2,vmin,vitesse minimale,2,ITNAP,4.7483,-0.0000,False
+arr_tot_2,arr_tot,arrivée au plus tôt,2,ITNAP,0.0000,2700.2427,True
+arr_tard_2,arr_tard,arrivée au plus tard,2,ITNAP,2.0000,-0.0000,False
+troncon_3,troncon,enchaînement du tronçon,3,ITLIV,0.0000,4642.3688,True
+vmax_3,vmax,vitesse maximale,3,ITLIV,4.9276,-0.0000,False
+vmin_3,vmin,vitesse minimale,3,ITLIV,10.7488,-0.0000,False
+arr_tot_3,arr_tot,arrivée au plus tôt,3,ITLIV,0.7712,-0.0000,False
+arr_tard_3,arr_tard,arrivée au plus tard,3,ITLIV,1.2288,-0.0000,False
+troncon_4,troncon,enchaînement du tronçon,4,FRMRS,0.0000,4642.3688,True
+vmax_4,vmax,vitesse maximale,4,FRMRS,4.9072,-0.0000,False
+vmin_4,vmin,vitesse minimale,4,FRMRS,9.4712,-0.0000,False
+arr_tot_4,arr_tot,arrivée au plus tôt,4,FRMRS,2.0000,-0.0000,False
+arr_tard_4,arr_tard,arrivée au plus tard,4,FRMRS,0.0000,-1639.2904,True
+troncon_5,troncon,enchaînement du tronçon,5,ESBCN,0.0000,3003.0784,True
+vmax_5,vmax,vitesse maximale,5,ESBCN,4.3789,-0.0000,False
+vmin_5,vmin,vitesse minimale,5,ESBCN,6.5700,-0.0000,False
+arr_tot_5,arr_tot,arrivée au plus tôt,5,ESBCN,2.0000,-0.0000,False
+arr_tard_5,arr_tard,arrivée au plus tard,5,ESBCN,0.0000,-1892.9405,True
+troncon_6,troncon,enchaînement du tronçon,6,TNLGN,0.0000,1110.1379,True
+vmax_6,vmax,vitesse maximale,6,TNLGN,15.9824,-0.0000,False
+vmin_6,vmin,vitesse minimale,6,TNLGN,11.9800,-0.0000,False
+arr_tot_6,arr_tot,arrivée au plus tôt,6,TNLGN,1.0000,-0.0000,False
+arr_tard_6,arr_tard,arrivée au plus tard,6,TNLGN,1.0000,-0.0000,False
+escale_fix_1,escale_fix,durée d'escale publiée (fixée),1,ITPMO,0.0000,5696.8828,True
+dep_tot_1,dep_tot,départ au plus tôt,1,ITPMO,0.2983,-0.0000,False
+dep_tard_1,dep_tard,départ au plus tard,1,ITPMO,1.7017,-0.0000,False
+escale_fix_2,escale_fix,durée d'escale publiée (fixée),2,ITNAP,0.0000,8397.1255,True
+dep_tot_2,dep_tot,départ au plus tôt,2,ITNAP,0.0000,-0.0000,True
+dep_tard_2,dep_tard,départ au plus tard,2,ITNAP,2.0000,-0.0000,False
+escale_fix_3,escale_fix,durée d'escale publiée (fixée),3,ITLIV,0.0000,8397.1255,True
+dep_tot_3,dep_tot,départ au plus tôt,3,ITLIV,0.7712,-0.0000,False
+dep_tard_3,dep_tard,départ au plus tard,3,ITLIV,1.2288,-0.0000,False
+escale_fix_4,escale_fix,durée d'escale publiée (fixée),4,FRMRS,0.0000,1892.9405,True
+dep_tot_4,dep_tot,départ au plus tôt,4,FRMRS,2.0000,-0.0000,False
+dep_tard_4,dep_tard,départ au plus tard,4,FRMRS,0.0000,-0.0000,True
+escale_fix_5,escale_fix,durée d'escale publiée (fixée),5,ESBCN,0.0000,4864.8947,True
+dep_tot_5,dep_tot,départ au plus tôt,5,ESBCN,2.0000,-0.0000,False
+dep_tard_5,dep_tard,départ au plus tard,5,ESBCN,0.0000,-0.0000,True

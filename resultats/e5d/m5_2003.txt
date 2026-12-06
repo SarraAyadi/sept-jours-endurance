@@ -1,0 +1,39 @@
+﻿M5 sur la m├⌐t├⌐o r├⌐elle (rejeu ┬½ 2003-01-30 ┬╗) ; ports ferm├⌐s F = aucun ; situation : {'champ': 'reel:2003-01-30', 'duree_h': inf, 'v_max_kn': 16.0, 'port_menace': 'ITPMO', 'delta_retard_h': 3.0} 
+
+                        admissible  carburant_t  retard_h  confort_h  dont_mer_forte_h  dont_escale_perdue_h   co2_t  cout_usd  pareto
+plan                                                                                                                                  
+reference_sans_tempete        True       478.01      0.00       9.62              0.00                  9.62 1494.28 473918.19   False
+route_directe                False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+contournement                False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+contournement_retard         False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+contournement_confort        False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+remplacement                 False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+suppression                  False          NaN       NaN        NaN               NaN                   NaN     NaN       NaN   False
+attendre_barcelone            True       620.98     12.84      49.93             42.31                  7.62 1941.48 609205.07    True 
+
+Table des gains (chaque crit├¿re optimis├⌐ seul) :
+                                plan  carburant  duree  confort
+critere_optimise                                               
+carburant         attendre_barcelone     620.98  12.84    49.93
+duree             attendre_barcelone     620.98  12.84    49.93
+confort           attendre_barcelone     620.98  12.84    49.93 
+
+Crit├¿res normalis├⌐s :
+                    carburant  duree  confort
+attendre_barcelone       0.00   0.00     0.00 
+
+Somme pond├⌐r├⌐e (le plus petit score gagne) :
+                    economique  ponctuel  confort  equilibre
+attendre_barcelone        0.00      0.00     0.00       0.00 
+
+ - ├ëcart├⌐ avant comparaison : ┬½ Horaire publi├⌐, route directe ├á travers la temp├¬te ┬╗ (s├⌐curit├⌐ : la route Barcelone ΓåÆ Tunis-La Goulette touche 6,8 m, au-del├á de Hs_max = 5,0 m).
+ - ├ëcart├⌐ avant comparaison : ┬½ Route contourn├⌐e (la moins ch├¿re), horaire publi├⌐ tenu ├á ┬▒ 1 h ┬╗ (s├⌐curit├⌐ : aucune route s├╗re de Barcelone ├á Tunis-La Goulette).
+ - ├ëcart├⌐ avant comparaison : ┬½ Route contourn├⌐e, 3 h de retard tol├⌐r├⌐es ├á Palerme ┬╗ (s├⌐curit├⌐ : aucune route s├╗re de Barcelone ├á Tunis-La Goulette).
+ - ├ëcart├⌐ avant comparaison : ┬½ Route contourn├⌐e la plus confortable, 3 h de retard tol├⌐r├⌐es ├á Palerme ┬╗ (s├⌐curit├⌐ : aucune route s├╗re de Barcelone ├á Tunis-La Goulette).
+ - ├ëcart├⌐ avant comparaison : ┬½ Palerme remplac├⌐e par un port de substitution : Palerme -> Cagliari ┬╗ (s├⌐curit├⌐ : aucune route s├╗re de Barcelone ├á Tunis-La Goulette).
+ - ├ëcart├⌐ avant comparaison : ┬½ Palerme supprim├⌐e, sans remplacement : Palerme supprim├⌐e ┬╗ (s├⌐curit├⌐ : aucune route s├╗re de Barcelone ├á Tunis-La Goulette).
+ - Poids ┬½ economique ┬╗ : Attendre ├á Barcelone 10 h la premi├¿re fen├¬tre s├╗re (option 1), puis rentrer ├á Tunis-La Goulette (arriv├⌐e au plus t├┤t possible, retard accept├⌐) (621,0 t de carburant, 12,8 h de retard au-del├á de la tol├⌐rance, 49,9 h d'inconfort et d'escale perdue).
+ - Poids ┬½ ponctuel ┬╗ : Attendre ├á Barcelone 10 h la premi├¿re fen├¬tre s├╗re (option 1), puis rentrer ├á Tunis-La Goulette (arriv├⌐e au plus t├┤t possible, retard accept├⌐) (621,0 t de carburant, 12,8 h de retard au-del├á de la tol├⌐rance, 49,9 h d'inconfort et d'escale perdue).
+ - Poids ┬½ confort ┬╗ : Attendre ├á Barcelone 10 h la premi├¿re fen├¬tre s├╗re (option 1), puis rentrer ├á Tunis-La Goulette (arriv├⌐e au plus t├┤t possible, retard accept├⌐) (621,0 t de carburant, 12,8 h de retard au-del├á de la tol├⌐rance, 49,9 h d'inconfort et d'escale perdue).
+ - Poids ┬½ equilibre ┬╗ : Attendre ├á Barcelone 10 h la premi├¿re fen├¬tre s├╗re (option 1), puis rentrer ├á Tunis-La Goulette (arriv├⌐e au plus t├┤t possible, retard accept├⌐) (621,0 t de carburant, 12,8 h de retard au-del├á de la tol├⌐rance, 49,9 h d'inconfort et d'escale perdue).
+ - ├ëmissions : de 3,127 ├á 3,127 t de CO2 par tonne de carburant selon le plan ; elles suivent le carburant, un jeu de poids ┬½ vert ┬╗ donnerait le classement du carburant.

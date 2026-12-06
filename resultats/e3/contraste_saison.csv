@@ -1,0 +1,19 @@
+troncon,nom,p_hiver_pct,p_saison_pct,ecart_pts,ic_bas,ic_haut,rapport,variante
+T1,La Goulette → Palerme,26.8833,2.7559,24.1274,20.9192,27.4850,9.7548,e10_8oct
+T2,Palerme → Naples,16.5805,1.2598,15.3207,13.3902,17.2925,13.1608,e10_8oct
+T3,Naples → Livourne,9.6381,0.7349,8.9032,7.3366,10.6436,13.1147,e10_8oct
+T4,Livourne → Marseille,12.9985,1.3911,11.6074,9.6963,13.4793,9.3442,e10_8oct
+T5,Marseille → Barcelone,26.2925,3.4121,22.8804,19.6961,26.1507,7.7057,e10_8oct
+T6,Barcelone → La Goulette,37.1123,6.1417,30.9705,27.3564,34.5207,6.0426,e10_8oct
+T1,La Goulette → Palerme,26.8833,3.1343,23.7490,20.5018,27.1225,8.5771,e10_15oct
+T2,Palerme → Naples,16.5805,1.5423,15.0382,13.1314,17.0174,10.7506,e10_15oct
+T3,Naples → Livourne,9.6381,0.7960,8.8421,7.2526,10.5914,12.1079,e10_15oct
+T4,Livourne → Marseille,12.9985,1.4925,11.5060,9.5644,13.4067,8.7090,e10_15oct
+T5,Marseille → Barcelone,26.2925,3.8806,22.4119,19.2386,25.6812,6.7754,e10_15oct
+T6,Barcelone → La Goulette,37.1123,6.5423,30.5700,26.9153,34.1837,5.6727,e10_15oct
+T1,La Goulette → Palerme,18.8700,1.8242,17.0458,14.6313,19.5183,10.3442,troncon_15oct
+T2,Palerme → Naples,15.2634,1.3682,13.8953,11.9835,15.8415,11.1562,troncon_15oct
+T3,Naples → Livourne,8.8922,1.2537,7.6384,6.2966,9.0218,7.0926,troncon_15oct
+T4,Livourne → Marseille,18.5931,3.4080,15.1851,13.4300,17.0004,5.4558,troncon_15oct
+T5,Marseille → Barcelone,23.8676,6.2852,17.5823,15.2821,19.8855,3.7974,troncon_15oct
+T6,Barcelone → La Goulette,26.3340,4.3252,22.0088,19.4270,24.6248,6.0884,troncon_15oct

@@ -1,0 +1,10 @@
+rejeu,hs_max_m,F,retour_heure_publiee,attente_h,attente_statut,depart_retour_utc,retard_min_vmax_h,retard_min_plafond_h,retour_depuis,note,qb_decision,qb_cout_usd,troncons_impossibles_vmax,troncons_impossibles_plafond,m5_admissibles,m5_economique,m5_ponctuel,m5_confort,m5_equilibre
+harry,5.0000,aucun,possible,,,,,,,,boucle publiée,610296.0000,0,0,4,route_directe,route_directe,contournement_confort,route_directe
+harry,4.0000,ESBCN ESPMI ESTAR ESVLC,impossible,18.0000,attente,2026-01-20T11:00Z,,,FRMRS,"Phase I du retour non calculée : départ de Marseille, tronçon hors de l'horaire publié (dernière escale prévue fermée)",Barcelone supprimée,819647.0000,0,0,0,,,,
+harry,3.5000,ESBCN ESPMI ESTAR ESVLC,impossible,24.0000,attente,2026-01-20T17:00Z,,,FRMRS,"Phase I du retour non calculée : départ de Marseille, tronçon hors de l'horaire publié (dernière escale prévue fermée)",Barcelone supprimée,819647.0000,0,1,0,,,,
+2005-01-13,5.0000,aucun,impossible,12.0000,attente,2005-01-19T04:00Z,4.9251,18.2938,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone
+2005-01-13,4.0000,aucun,impossible,23.0000,attente,2005-01-19T15:00Z,16.4714,30.0687,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone
+2005-01-13,3.5000,aucun,impossible,71.0000,attente,2005-01-21T15:00Z,56.3084,66.4875,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone
+2003-01-30,5.0000,aucun,impossible,10.0000,attente,2003-02-05T02:00Z,3.8106,17.5500,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone
+2003-01-30,4.0000,aucun,impossible,24.0000,attente,2003-02-05T16:00Z,16.9163,30.2812,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone
+2003-01-30,3.5000,aucun,impossible,27.0000,attente,2003-02-05T19:00Z,20.1674,33.6375,ESBCN,,boucle publiée,610296.0000,0,0,1,attendre_barcelone,attendre_barcelone,attendre_barcelone,attendre_barcelone

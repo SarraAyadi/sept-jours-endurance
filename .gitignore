@@ -38,7 +38,10 @@ Thumbs.db
 data/cache/
 data/weather/*
 !data/weather/.gitkeep
-resultats/
+# E8 (6 décembre 2026) : le tableau de bord en ligne lit ces fichiers (D-E8-01).
+# Gardés : la météo de la grille des 3 semaines rejouées (1,2 Mo) et resultats/ (0,5 Mo).
+# Toujours exclus : les 30 ans d'ERA5-Ocean (data/weather/*.parquet, era5_ocean_horaire/, 77 Mo).
+!data/weather/grille/
 # E2 : fichiers préparés pour LOAD CSV (régénérés par python -m src.kg.chargeur)
 data/kg/genere/
 # Préparation personnelle, non rendue (D-E2-10)

@@ -1,0 +1,13 @@
+{
+ "depart": "2005-01-13",
+ "critere": "exposition de la boucle (danger_h, inconfort_h, hs_moyen_m)",
+ "rang": 1,
+ "danger_h": 21,
+ "inconfort_h": 32,
+ "hs_moyen_m": 2.15,
+ "hs_max_rencontre_m": 9.04,
+ "severite_m": 1.494,
+ "pic_m": 9.26,
+ "rang_severite": 513,
+ "rang_pic": 2
+}

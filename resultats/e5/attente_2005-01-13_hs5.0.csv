@@ -1,0 +1,14 @@
+attente_h,depart_utc,route_sure,verifiee,distance_nm,hs_pire_route_m,hs_max_heure_reelle_m,heures_inconfort
+0.0000,2005-01-18T16:00Z,False,False,,,,
+1.0000,2005-01-18T17:00Z,False,False,,,,
+2.0000,2005-01-18T18:00Z,False,False,,,,
+3.0000,2005-01-18T19:00Z,False,False,,,,
+4.0000,2005-01-18T20:00Z,False,False,,,,
+5.0000,2005-01-18T21:00Z,False,False,,,,
+6.0000,2005-01-18T22:00Z,False,False,,,,
+7.0000,2005-01-18T23:00Z,False,False,,,,
+8.0000,2005-01-19T00:00Z,False,False,,,,
+9.0000,2005-01-19T01:00Z,False,False,,,,
+10.0000,2005-01-19T02:00Z,False,False,,,,
+11.0000,2005-01-19T03:00Z,False,False,,,,
+12.0000,2005-01-19T04:00Z,True,True,714.5000,5.0000,5.0000,35.7000

@@ -1,0 +1,7 @@
+troncon,from_id,to_id,plafond_kn,statut,detour_nm,phase1_h
+T1,TNLGN,ITPMO,22.7000,route directe sûre,0.0000,0.0000
+T2,ITPMO,ITNAP,22.7000,route directe sûre,0.0000,0.0000
+T3,ITNAP,ITLIV,22.7000,route directe sûre,0.0000,0.0000
+T4,ITLIV,FRMRS,22.7000,route directe sûre,0.0000,0.0000
+T5,FRMRS,ESBCN,22.7000,route directe sûre,0.0000,0.0000
+T6,ESBCN,TNLGN,22.7000,route directe sûre,0.0000,0.0000

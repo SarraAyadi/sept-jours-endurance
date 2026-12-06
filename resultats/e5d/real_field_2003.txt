@@ -1,0 +1,35 @@
+﻿Rejeu ┬½ 2003-01-30 ┬╗ : p├⌐riode semaine_2003-01-30 (29/01/2003 00:00 UTC au 11/02/2003 23:00 UTC), appareillage le 30/01/2003 ├á 17:00 UTC ; horaire publi├⌐ de l'├⌐t├⌐ 2026 rejou├⌐ tel quel (H).
+Champ par tron├ºon : mode ┬½ passage ┬╗, marge de ┬▒ 3 h (H) ; 0 noeud(s) sans donn├⌐e compl├⌐t├⌐(s) par leur voisin (H).
+Hs maximal de la p├⌐riode sur la grille : 9.20 m (Hs_max = 5.0 m, confort = 2.5 m)
+
+T1 Tunis-La Goulette -> Palerme : la route directe est s├╗re (193 milles), on la garde. [mer la plus forte sur la route retenue : 2.8 m ; 7.8 h au-del├á du seuil de confort]
+T2 Palerme -> Naples : la route directe touche une mer de 2.7 m ; le contournement ajoute 0 milles (+0.0 h ├á vitesse constante) et reste sous 2.7 m. [mer la plus forte sur la route retenue : 2.7 m ; 0.0 h au-del├á du seuil de confort]
+T3 Naples -> Livourne : la route directe est s├╗re (284 milles), on la garde. [mer la plus forte sur la route retenue : 2.5 m ; 0.0 h au-del├á du seuil de confort]
+T4 Livourne -> Marseille : la route directe est s├╗re (276 milles), on la garde. [mer la plus forte sur la route retenue : 2.5 m ; 0.0 h au-del├á du seuil de confort]
+T5 Marseille -> Barcelone : la route directe est s├╗re (186 milles), on la garde. [mer la plus forte sur la route retenue : 2.7 m ; 0.0 h au-del├á du seuil de confort]
+T6 Barcelone -> Tunis-La Goulette : aucune route s├╗re, RETOUR IMPOSSIBLE ├á l'heure publi├⌐e. Tunis-La Goulette, port d'attache, n'est pas une variable du choix des escales (Q-B) : le navire attend ├á Barcelone la premi├¿re fen├¬tre s├╗re (option 1).
+
+Accessibilit├⌐ cr├⌐neau par cr├⌐neau :
+creneau    candidat  port origine        depart_utc  accessible  hs_pire_route_m  detour_nm  hs_acces_escale_max_m  dans_F
+  ITPMO       ITPMO ITPMO   TNLGN 2003-01-30T17:00Z        True             2.78        0.0                   2.62   False
+  ITPMO MTMLA@ITPMO MTMLA   TNLGN 2003-01-30T17:00Z        True             2.56        0.0                   3.46   False
+  ITPMO ITCAG@ITPMO ITCAG   TNLGN 2003-01-30T17:00Z        True             2.54        0.0                   3.42   False
+  ITNAP       ITNAP ITNAP   ITPMO 2003-01-31T16:00Z        True             2.70        0.1                   2.20   False
+  ITNAP ITCVV@ITNAP ITCVV   ITPMO 2003-01-31T16:00Z        True             2.92        0.0                   2.84   False
+  ITLIV       ITLIV ITLIV   ITNAP 2003-02-01T14:30Z        True             2.46        0.0                   0.66   False
+  ITLIV ITGOA@ITLIV ITGOA   ITNAP 2003-02-01T14:30Z        True             2.46        0.0                   0.34   False
+  ITLIV ITCVV@ITLIV ITCVV   ITNAP 2003-02-01T14:30Z        True             2.12        0.0                   2.04   False
+  FRMRS       FRMRS FRMRS   ITLIV 2003-02-02T17:00Z        True             2.48        0.0                   2.10   False
+  FRMRS FRTLN@FRMRS FRTLN   ITLIV 2003-02-02T17:00Z        True             1.34        0.0                   2.54   False
+  FRMRS ITGOA@FRMRS ITGOA   ITLIV 2003-02-02T17:00Z        True             0.34        0.0                   3.46   False
+  ESBCN       ESBCN ESBCN   FRMRS 2003-02-03T17:00Z        True             2.66        0.0                   2.52   False
+  ESBCN ESTAR@ESBCN ESTAR   FRMRS 2003-02-03T17:00Z        True             2.66        0.0                   2.80   False
+  ESBCN ESVLC@ESBCN ESVLC   FRMRS 2003-02-03T17:00Z        True             2.66        0.0                   2.28   False
+  ESBCN ESPMI@ESBCN ESPMI   FRMRS 2003-02-03T17:00Z        True             3.06        0.0                   3.34   False
+
+Ports ferm├⌐s transmis ├á Q-B : F = aucun ; retour ├á La Goulette IMPOSSIBLE par une route s├╗re ├á l'heure publi├⌐e.
+ALERTE : retour Barcelone ΓåÆ Tunis-La Goulette impossible ├á l'heure publi├⌐e (04/02/2003 16:00 UTC) : aucune route s├╗re (Hs <= 5,0 m). D├⌐cision (option 1) : attendre ├á quai ├á Barcelone 10 h ; d├⌐part le 05/02/2003 02:00 UTC ; route s├╗re de 733,7 milles (+244,9 par rapport ├á la mer calme), mer la plus forte 4,9 m, 29,9 h au-del├á de 2,5 m ; v├⌐rifi├⌐e ├á ses vraies heures de passage (mer la plus forte 4,8 m) ; arriv├⌐e estim├⌐e ├á 18 noeuds le 06/02/2003 18:45 UTC, 11,8 h apr├¿s l'heure publi├⌐e. Rattrapage ├á la vitesse maximale : Phase I (python -m src.models.infeasibility --rejeu 2003-01-30).
+(Heures de d├⌐part essay├⌐es : resultats/e5d/attente_2003-01-30.csv)
+
+Q-B avec ce F (PLNE, contr├┤le par parcours en profondeur : 423 881 USD) : boucle publi├⌐e
+Q-B ne d├⌐cide que des escales interm├⌐diaires : La Goulette, point d'arriv├⌐e fixe, n'est pas une variable de la PLNE. Le retour impossible est trait├⌐ par l'attente ci-dessus (option 1), pas par Q-B.

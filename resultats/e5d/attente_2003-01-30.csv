@@ -1,0 +1,12 @@
+attente_h,depart_utc,route_sure,verifiee,distance_nm,hs_pire_route_m,hs_max_heure_reelle_m,heures_inconfort
+0.0,2003-02-04T16:00Z,False,False,,,,
+1.0,2003-02-04T17:00Z,False,False,,,,
+2.0,2003-02-04T18:00Z,False,False,,,,
+3.0,2003-02-04T19:00Z,False,False,,,,
+4.0,2003-02-04T20:00Z,False,False,,,,
+5.0,2003-02-04T21:00Z,False,False,,,,
+6.0,2003-02-04T22:00Z,False,False,,,,
+7.0,2003-02-04T23:00Z,False,False,,,,
+8.0,2003-02-05T00:00Z,False,False,,,,
+9.0,2003-02-05T01:00Z,False,False,,,,
+10.0,2003-02-05T02:00Z,True,True,734.6,4.92,4.78,29.9

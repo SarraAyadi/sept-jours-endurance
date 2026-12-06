@@ -1,0 +1,4 @@
+parametres,f_hotel_tph,k,carburant_publie_t,cout_publie_usd,gain_A_usd,gain_A_pct,gain_B_usd,gain_B_pct,escales_saturees_B,heure_escale_palerme_usd
+actuel (H),2.6480,0.0009,607.9528,716712.5825,7320.6481,1.0214,64483.6020,8.9971,ITPMO FRMRS,5101.4865
+calibré EU MRV (droite sur 2 années (moindres carrés)),2.6475,0.0009,607.9029,716637.4256,7320.7577,1.0215,64481.3261,8.9978,ITPMO FRMRS,5101.0734
+"k seul (F_hotel = 2,0, H)",2.6480,0.0009,607.9058,716671.3596,7319.4607,1.0213,64475.9747,8.9966,ITPMO FRMRS,5101.0866

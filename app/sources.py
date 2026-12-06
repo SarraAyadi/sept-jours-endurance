@@ -308,9 +308,16 @@ ORIGINES = [
     ("telecharge", "Downloaded", "Files fetched from the internet, by a script or by hand.", [
         dict(fichiers="data/weather/*.parquet", de="Open-Meteo marine API (ERA5-Ocean)",
              url="https://open-meteo.com/en/docs/marine-weather-api", date="17 Nov 2026",
-             comment="by src/data/fetch_climate.py and src/data/fetch_grid.py (marine-api.open-meteo.com/v1/marine)",
+             comment="30 years on the 27 cells of the legs, by src/data/fetch_climate.py "
+             "(marine-api.open-meteo.com/v1/marine)",
              garde=False, pourquoi="about 300,000 rows; the scripts download them again; every call is logged",
-             ids=["D1"], pages=[2, 3, 4]),
+             ids=["D1"], pages=[2, 3]),
+        dict(fichiers="data/weather/grille/*.parquet", de="Open-Meteo marine API (ERA5-Ocean)",
+             url="https://open-meteo.com/en/docs/marine-weather-api", date="17 Nov 2026",
+             comment="the 3 replayed storm weeks on the 386 sea points of the grid, by src/data/fetch_grid.py; "
+             "data licensed CC BY 4.0",
+             garde=True, pourquoi="1.2 MB, kept since 6 Dec 2026 so that the online dashboard can read them",
+             ids=["D1"], pages=[4, 5]),
         dict(fichiers="data/raw/UpdatedPub150.csv", de="World Port Index, public copy on GitHub",
              url="https://github.com/dnlec/trafico-maritimo-oceanwatch", date="18 Nov 2026",
              comment="by hand: the official NGA portal was under maintenance (MD5 recorded in data/SOURCES.md)",
@@ -374,8 +381,10 @@ ORIGINES = [
              date="27 Nov 2026", comment="the decision graph, used when Neo4j is off", garde=True, pourquoi="",
              ids=["O3"], pages=[4]),
         dict(fichiers="resultats/", de="python -m src.climate, src.models.reglages, src.models.reagir", url=None,
-             date="19 Nov 2026", comment="every result shown on the five chapters", garde=False,
-             pourquoi="the commands rebuild them in minutes", ids=[], pages=[2, 3, 4, 5]),
+             date="19 Nov 2026", comment="every result shown on the five chapters; the commands rebuild them in "
+             "minutes", garde=True,
+             pourquoi="0.5 MB, kept since 6 Dec 2026 so that the online dashboard can read them", ids=[],
+             pages=[2, 3, 4, 5]),
     ]),
 ]
 

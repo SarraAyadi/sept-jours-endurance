@@ -632,3 +632,24 @@ Relancés après la calibration : graphe rechargé (103/103 contrôles), 177 tes
 - **Corrections :** Python 3.11 (4 barres obliques inverses dans des expressions de f-string de `figure_neo4j.py`, remplacées par des constantes, comme en D-E6-25) ; Windows (plus de chemin de Chrome imposé ; fichiers écrits en UTF-8 ; le PNG est facultatif : sans playwright ou Chromium, le script écrit le SVG et le dit) ; titres « Figure 1 », « Figure 1 bis » (liste « bien noté »).
 - **Contrôle :** `tests/test_figures.py` refait les 4 figures (21 chemins ; 19 nœuds et 28 relations ; 32 nœuds et 71 relations) ; figure 1 identique à celle validée le 24/11/2026, titre numéroté en plus. Compilé avec Python 3.11. La page « Sources » cite l'export de la boucle.
 - **Qui :** choix de Sarra.
+
+## E8. Tableau de bord en ligne (6 décembre 2026)
+
+Demande de l'enseignante (courriel du 6 décembre 2026) : le tableau de bord final doit être consultable à distance par un lien URL avant le 27 décembre 2026.
+
+### D-E8-01. Version en ligne sur Streamlit Community Cloud, en mode « fichiers » (sans Neo4j)
+- **Décision (Sarra, 06/12/2026) :** l'application est publiée depuis ce dépôt (branche `main`, fichier `app/streamlit_app.py`). En ligne, Neo4j n'est pas lancé : l'application bascule d'elle-même sur les fichiers (`app/commun.py`, `_connexion()`), comme en local quand Docker est arrêté. Le Garage l'écrit (« Neo4j offline: rebuilt from data/kg ») ; les deux graphes Neo4j viennent des exports de Neo4j Browser (`data/neo4j_browser/`).
+- **Raisons :** gratuit et sans mot de passe à protéger ; déjà testé (6 pages, 0 erreur) ; Neo4j AuraDB Free demanderait de réécrire le chargement (`LOAD CSV` lit `file:///`, absent d'Aura), de relancer E4 et E5 pour écrire les scénarios de Q5, et risquerait une mise en veille au moment de la correction. La démonstration avec Neo4j en direct reste celle de la soutenance (machine de Sarra).
+- **Contrôle (sans Neo4j, fichiers de la machine de Sarra) :** 6 pages, 0 exception, 0 fichier manquant ; contrôles « recalcul = fichiers » verts (Calendar : écart E1.0 de 0,0 point ; Tuning : écart maximal 0,0000 ; Red flag et Briefing : égaux à `resultats/e5/sensibilite_hs_max.csv`) ; gros chiffres inchangés (1 594,1 milles ; 4 semaines ; 5 101 USD ; Harry à 5,0 m : drapeau vert ; Harry à 4,0 m : 18 h à Marseille ; 2005 à 5,0 m : 12 h à Barcelone). Premier démarrage : 57 s et 295 Mo de mémoire. Tests : 221 réussis, 6 sautés.
+
+### D-E8-02. Les fichiers lus par l'application entrent dans `main`
+- **Décision (Sarra, 06/12/2026) :** `resultats/` (0,5 Mo, sorties de E1.0 à E5) et `data/weather/grille/` (1,2 Mo, météo ERA5-Ocean des 3 semaines rejouées sur les 386 points de la grille) sont versionnés ; deux règles du `.gitignore` changent. Les 30 ans d'ERA5-Ocean (`data/weather/*.parquet`, `era5_ocean_horaire/`, 77 Mo) restent hors du dépôt : l'application ne les relit pas (elle lit les résultats de E3).
+- **Raisons :** un seul endroit à tenir à jour (pas de branche de déploiement à resynchroniser) ; le code QR du poster mène au même dépôt. Plus gros fichier ajouté : 0,4 Mo (GitHub bloque au-delà de 100 Mio). Données d'Open-Meteo sous licence CC BY 4.0 : redistribution permise avec attribution (source D1 de la page Sources).
+- **Conséquences :** page Sources mise à jour (ces deux entrées passent à « in the repository » ; `tests/test_sources.py` compte 3 fichiers « not kept » au lieu de 4).
+
+### D-E8-03. Python 3.13 sur le serveur ; limites de la version en ligne
+- **Décision :** Python 3.13 choisi dans « Advanced settings » à la création de l'application (même version que la machine de travail, 3.13.9, et que le test ; la version ne se change plus sans supprimer et republier l'application).
+- **Limites (à dire) :** l'application s'endort après 12 h sans visite ; le premier visiteur la réveille (bouton « Yes, get this app back up! »), puis le préchauffage refait les calculs (environ 1 min, plus sur le serveur partagé). Pas de Neo4j en direct en ligne. Ressources partagées et gratuites, sans garantie de disponibilité.
+
+### D-E8-04. Poster inchangé ; le lien est dans le README
+- **Décision (Sarra, 06/12/2026) :** le poster PDF n'est pas recompilé. L'adresse du tableau de bord est ajoutée en tête du `README.md` : le code QR du poster (vers ce dépôt) mène au tableau de bord en un clic. Le courriel à l'enseignante donne aussi le lien.

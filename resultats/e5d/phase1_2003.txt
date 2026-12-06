@@ -1,0 +1,51 @@
+﻿Rejeu ┬½ 2003-01-30 ┬╗ (ERA5-Ocean sur la grille) : horaire publi├⌐ rejou├⌐, heures en UTC.
+
+TNLGN -> ITPMO : route directe s├╗re, aucun contournement ; horaire inchang├⌐.
+
+ITPMO -> ITNAP : contournement +0.1 milles ; vitesse du navire
+  Phase I : min somme des variables artificielles = 0.0000 (23 variables artificielles) -> r├⌐alisable
+  Horaire tenable : la Phase I vaut 0, aucune exigence n'est ├á lever.
+
+ITPMO -> ITNAP : contournement +0.1 milles ; plafond de 16 noeuds (H)
+  Phase I : min somme des variables artificielles = 0.0000 (23 variables artificielles) -> r├⌐alisable
+  Horaire tenable : la Phase I vaut 0, aucune exigence n'est ├á lever.
+
+ITNAP -> ITLIV : route directe s├╗re, aucun contournement ; horaire inchang├⌐.
+
+ITLIV -> FRMRS : route directe s├╗re, aucun contournement ; horaire inchang├⌐.
+
+FRMRS -> ESBCN : route directe s├╗re, aucun contournement ; horaire inchang├⌐.
+
+ESBCN -> TNLGN : Aucune route s├╗re de ESBCN ├á TNLGN dans le champ reel:2003-01-30 : le retour est impossible ├á cette heure : attendre la premi├¿re fen├¬tre s├╗re (option 1, real_field.attente_retour)
+  ALERTE : retour Barcelone ΓåÆ Tunis-La Goulette impossible ├á l'heure publi├⌐e (04/02/2003 16:00 UTC) : aucune route s├╗re (Hs <= 5,0 m). D├⌐cision (option 1) : attendre ├á quai ├á Barcelone 10 h ; d├⌐part le 05/02/2003 02:00 UTC ; route s├╗re de 733,7 milles (+244,9 par rapport ├á la mer calme), mer la plus forte 4,9 m, 29,9 h au-del├á de 2,5 m ; v├⌐rifi├⌐e ├á ses vraies heures de passage (mer la plus forte 4,8 m) ; arriv├⌐e estim├⌐e ├á 18 noeuds le 06/02/2003 18:45 UTC, 11,8 h apr├¿s l'heure publi├⌐e. Rattrapage ├á la vitesse maximale : Phase I (python -m src.models.infeasibility --rejeu 2003-01-30).
+  (Phrases de la Phase I : dates de l'horaire publi├⌐ du 4 juin 2026, rejou├⌐ tel quel (H) ; seules les heures depuis l'appareillage comptent. Dates du rejeu : lignes du titre et de la conclusion.)
+
+ESBCN -> TNLGN apr├¿s 10 h d'attente ├á quai (d├⌐part fix├⌐ au 05/02/2003 02:00 UTC) ; route +244.9 milles par rapport ├á la mer calme ; vitesse du navire
+  Phase I : min somme des variables artificielles = 2.7665 (23 variables artificielles) -> IMPOSSIBLE
+  Certificat de Farkas (forme du cours) : min(Abar^T y_c) = +0.0e+00 >= 0 ; b^T y_c = -2.7665 < 0 ; v├⌐rifi├⌐ : True ; irr├⌐ductible : True
+  Multiplicateurs y : troncon_6 +1.00, vmax_6 +1.00, arr_tard_6 -1.00, dep_tot_5 +1.00
+  Horaire impossible : ces 3 exigences ne peuvent pas ├¬tre tenues ensemble.
+    - tron├ºon T6 Barcelone ΓåÆ Tunis-La Goulette : 743,8 milles ├á 22,7 noeuds au plus, soit au moins 32,77 h de mer
+    - arriv├⌐e ├á Tunis-La Goulette au plus tard le jeudi 11 juin, 08:00 UTC
+    - d├⌐part de Barcelone au plus t├┤t le mercredi 10 juin, 02:00 UTC
+  Mises bout ├á bout, il manque 2,77 h (en additionnant les contraintes, les heures s'├⌐liminent et il reste ┬½ 0 >= 2,77 h ┬╗).
+  Chacune compte : il suffit d'en lever UNE pour que l'horaire redevienne possible.
+    - aller plus vite sur ce tron├ºon (ou raccourcir la route) : au moins 2,77 h (vmax_6)
+    - accepter d'arriver plus tard : au moins 2,77 h (arr_tard_6)
+    - accepter de partir plus t├┤t : au moins 2,77 h (dep_tot_5)
+  Partir plus t├┤t est exclu : avant cette heure, aucune route s├╗re (Q-D) ; le navire est d├⌐j├á ├á sa vitesse maximale. Arriv├⌐e ├á Tunis-La Goulette au plus t├┤t le 06/02/2003 10:45 UTC, soit 3,77 h apr├¿s l'heure publi├⌐e.
+
+ESBCN -> TNLGN apr├¿s 10 h d'attente ├á quai (d├⌐part fix├⌐ au 05/02/2003 02:00 UTC) ; route +244.9 milles par rapport ├á la mer calme ; plafond de 16 noeuds (H)
+  Phase I : min somme des variables artificielles = 16.4875 (23 variables artificielles) -> IMPOSSIBLE
+  Certificat de Farkas (forme du cours) : min(Abar^T y_c) = +0.0e+00 >= 0 ; b^T y_c = -16.4875 < 0 ; v├⌐rifi├⌐ : True ; irr├⌐ductible : True
+  Multiplicateurs y : troncon_6 +1.00, vmax_6 +1.00, arr_tard_6 -1.00, dep_tot_5 +1.00
+  Horaire impossible : ces 3 exigences ne peuvent pas ├¬tre tenues ensemble.
+    - tron├ºon T6 Barcelone ΓåÆ Tunis-La Goulette : 743,8 milles ├á 16,0 noeuds au plus, soit au moins 46,49 h de mer
+    - arriv├⌐e ├á Tunis-La Goulette au plus tard le jeudi 11 juin, 08:00 UTC
+    - d├⌐part de Barcelone au plus t├┤t le mercredi 10 juin, 02:00 UTC
+  Mises bout ├á bout, il manque 16,49 h (en additionnant les contraintes, les heures s'├⌐liminent et il reste ┬½ 0 >= 16,49 h ┬╗).
+  Chacune compte : il suffit d'en lever UNE pour que l'horaire redevienne possible.
+    - aller plus vite sur ce tron├ºon (ou raccourcir la route) : au moins 16,49 h (vmax_6)
+    - accepter d'arriver plus tard : au moins 16,49 h (arr_tard_6)
+    - accepter de partir plus t├┤t : au moins 16,49 h (dep_tot_5)
+  Partir plus t├┤t est exclu : avant cette heure, aucune route s├╗re (Q-D) ; aller plus vite d├⌐pend de la mer (plafond de 16 noeuds, H). Arriv├⌐e ├á Tunis-La Goulette au plus t├┤t le 07/02/2003 00:29 UTC, soit 17,49 h apr├¿s l'heure publi├⌐e.
