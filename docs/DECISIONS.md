@@ -663,3 +663,8 @@ Demande de l'enseignante (courriel du 6 décembre 2026) : le tableau de bord fin
 - **Décision (Sarra, 06/12/2026) :** la ligne « Lecturer » est retirée du `README.md` ; dans `docs/BIBLIOGRAPHIE.md`, la référence C1 devient « Slides du cours de RO, ESSAI ». Plus aucun fichier du dépôt ne nomme l'enseignante (contrôlé par recherche dans tout le dépôt).
 - **Raisons :** mêmes raisons que D-E8-05. **Limite :** les anciens commits contiennent encore la ligne du README ; l'historique n'est pas réécrit (pas de « force push » pour si peu).
 - **Vérification en ligne (06/12/2026) :** https://sept-jours-endurance.streamlit.app s'ouvre dans une fenêtre privée, sans compte ; 6 pages ; Tuning sans citation de cours ; Red flag, Harry à 4,0 m : RED FLAG, 18 h à Marseille. Après un push qui change le code de l'application, le serveur peut garder l'ancienne version : « Manage app », puis « Reboot app ».
+
+### D-E8-07. Le nom de l'autrice en bas de chaque page
+- **Décision (Sarra, 06/12/2026) :** une ligne discrète en bas des 6 pages : « Sarra Ayadi · ESSAI, University of Carthage · Statistical Engineering and Data Analysis, 2nd year · Operations Research project, 2026 » (`app/commun.py`, `credit_auteur` ; appelée par `app/streamlit_app.py` après la page, même si la page s'arrête).
+- **Raison :** l'application en ligne est notée et consultée sans la soutenance ; elle n'affichait nulle part le nom de son autrice.
+- **Contrôle :** la ligne est le dernier élément de chaque page ; 6 pages sans erreur ; tests du tableau de bord.

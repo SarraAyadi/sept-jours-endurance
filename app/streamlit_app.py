@@ -33,4 +33,7 @@ if "prechauffage_s" not in st.session_state:
     with st.spinner("Warming up: reading results, the graph and the storm weather..."):
         st.session_state["prechauffage_s"] = prechauffage.prechauffer()
 commun.pied_de_page()
-nav.run()
+try:
+    nav.run()
+finally:
+    commun.credit_auteur()        # E8 (D-E8-07) : l'autrice en bas de chaque page, même si la page s'arrête

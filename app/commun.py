@@ -210,6 +210,9 @@ a.suivant:hover {{ color: {NUIT}; border-bottom-color: {NUIT}; }}
              border-top: .5px dashed {MAGENTA}; border-bottom: .5px dashed {MAGENTA}; padding: .3rem 0; margin: .4rem 0; }}
 .sonde-mrs {{ font-family: var(--serif); text-align: center; color: {GRIS_FONCE}; font-style: italic; font-size: .95rem; }}
 .sonde-mrs b {{ display: block; font-weight: 400; font-size: 2.2rem; color: {NUIT}; font-variant-numeric: tabular-nums; }}
+.auteur {{ font-family: var(--serif); font-style: italic; font-size: .86rem; color: {GRIS_FONCE}; text-align: center;
+           border-top: .5px dotted {NUIT}; padding-top: .45rem; margin-top: 1.4rem; }}
+.auteur b {{ font-style: normal; font-weight: 600; color: {NUIT}; }}
 .prologue {{ font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.6; color: {NOIR};
              max-width: 46rem; margin: .2rem auto 1.1rem auto; text-align: center; }}
 
@@ -685,6 +688,15 @@ def boutons_situation(cfg) -> tuple[str, float]:
     hs = float(hs) if hs is not None else float(hs0)
     st.session_state["situation"] = (nom, hs)
     return nom, hs
+
+
+AUTEUR = ("<b>Sarra Ayadi</b> · ESSAI, University of Carthage · Statistical Engineering and Data Analysis, "
+          "2nd year · Operations Research project, 2026")
+
+
+def credit_auteur() -> None:
+    """Ligne de l'autrice en bas de chaque page (E8, D-E8-07), y compris la page Sources."""
+    st.markdown(f'<div class="auteur">{AUTEUR}</div>', unsafe_allow_html=True)
 
 
 def pied_de_page() -> None:
